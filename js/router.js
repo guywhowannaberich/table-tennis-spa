@@ -1,6 +1,12 @@
 import { routes, renderPlayerRows } from './routes.js';
 import { renderLayout } from './layout/pageLayout.js';
-import { playersData } from './data/players.js';
+import {
+  getAllPlayers,
+  saveNewPlayer,
+  addToSquad,
+  removeFromSquad,
+  clearSquad
+} from './storage/storage.js';
 
 export function router() {
   const fullHash = window.location.hash || '#/';
@@ -13,12 +19,12 @@ export function router() {
   document.title = `${route.title} | Монголын Ширээний Теннис SPA`;
   appContainer.innerHTML = renderLayout(route.view(params));
 
-  // Идэвхтэй цэсийг тодруулах
+  // Идэвхтэй цэс тодруулах
   document.querySelectorAll('.navbar-menu .navbar-item').forEach(item => {
     item.classList.toggle('is-active', item.getAttribute('href') === path);
   });
 
-  // Гар утасны burger цэс
+  // Burger цэс
   const burger = document.querySelector('.navbar-burger');
   const menu = document.querySelector('.navbar-menu');
   if (burger && menu) {
@@ -28,36 +34,109 @@ export function router() {
     });
   }
 
-  // 2.7–2.8: Тамирчны нэрээр хайх ба цолоор шүүх
+  // Хайлт, шүүлтүүр болон жагсаалтаас шууд багт нэмэх
   const searchInput = document.getElementById('playerSearchInput');
   const rankFilter = document.getElementById('rankFilter');
-  if (searchInput && rankFilter) {
+  const tableBody = document.getElementById('playersTableBody');
+
+  if (searchInput && rankFilter && tableBody) {
     const filterPlayers = () => {
       const keyword = searchInput.value.toLowerCase().trim();
       const selectedRank = rankFilter.value;
-
-      const filtered = playersData.filter(player => {
+      const filtered = getAllPlayers().filter(player => {
         const matchesName = player.name.toLowerCase().includes(keyword);
         const matchesRank = selectedRank === 'Бүгд' || player.rankTitle === selectedRank;
         return matchesName && matchesRank;
       });
-
-      document.getElementById('playersTableBody').innerHTML = renderPlayerRows(filtered);
+      tableBody.innerHTML = renderPlayerRows(filtered);
       document.getElementById('playerCount').textContent = `Олдсон: ${filtered.length} тамирчин`;
     };
 
     searchInput.addEventListener('input', filterPlayers);
     rankFilter.addEventListener('change', filterPlayers);
+
+    tableBody.addEventListener('click', (e) => {
+      const btn = e.target.closest('.quick-add-squad');
+      if (!btn) return;
+      const player = getAllPlayers().find(p => p.id === Number(btn.dataset.id));
+      if (player) {
+        const added = addToSquad(player);
+        btn.textContent = added ? '✓ Нэмэгдлээ' : 'Бүртгэлтэй';
+        btn.classList.replace('is-warning', added ? 'is-success' : 'is-light');
+        setTimeout(() => {
+          btn.textContent = '+ Баг';
+          btn.classList.remove('is-success', 'is-light');
+          btn.classList.add('is-warning');
+        }, 1200);
+      }
+    });
   }
 
-  // 2.9: Чансааны оноо тооцоолох эвент
+  // 2.12: Шинэ тамирчин бүртгэх форм
+  const addPlayerForm = document.getElementById('addPlayerForm');
+  if (addPlayerForm) {
+    addPlayerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('newPlayerName').value.trim();
+      const rankTitle = document.getElementById('newPlayerRank').value;
+      const grip = document.getElementById('newPlayerGrip').value;
+      const rating = Number(document.getElementById('newPlayerRating').value);
+      const matches = Number(document.getElementById('newPlayerMatches').value);
+      const wins = Number(document.getElementById('newPlayerWins').value);
+      const blade = document.getElementById('newPlayerBlade').value.trim();
+      const rubber = document.getElementById('newPlayerRubber').value.trim();
+      const bio = document.getElementById('newPlayerBio').value.trim();
+
+      if (wins > matches) {
+        document.getElementById('playerFormMsg').innerHTML =
+          `<div class="notification is-danger is-light">Хожсон тоо нийт тоглолтоос их байж болохгүй!</div>`;
+        return;
+      }
+
+      saveNewPlayer({ name, rankTitle, grip, rating, matches, wins, blade, rubber, bio });
+      window.location.hash = '#/players';
+    });
+  }
+
+  // 2.11: Профайл хуудаснаас шигшээ багт нэмэх
+  const addDetailSquadBtn = document.getElementById('addDetailSquadBtn');
+  if (addDetailSquadBtn) {
+    addDetailSquadBtn.addEventListener('click', () => {
+      const player = getAllPlayers().find(p => p.id === Number(addDetailSquadBtn.dataset.id));
+      const role = document.getElementById('squadRoleSelect').value;
+      if (player) {
+        const added = addToSquad(player, role);
+        document.getElementById('detailSquadMsg').innerHTML = added
+          ? `<span class="tag is-success is-medium">✓ "${player.name}" шигшээ багт амжилттай нэмэгдлээ!</span>`
+          : `<span class="tag is-warning is-medium">Энэ тамирчин аль хэдийн шигшээ багт бүртгэгдсэн байна.</span>`;
+      }
+    });
+  }
+
+  // 2.11 & 2.13: Шигшээ багаас хасах болон цэвэрлэх
+  document.querySelectorAll('.remove-squad-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      removeFromSquad(btn.dataset.id);
+      router();
+    });
+  });
+
+  const clearSquadBtn = document.getElementById('clearSquadBtn');
+  if (clearSquadBtn) {
+    clearSquadBtn.addEventListener('click', () => {
+      clearSquad();
+      router();
+    });
+  }
+
+  // Чансаа тооцоолуур
   const calcBtn = document.getElementById('calcRatingBtn');
   if (calcBtn) {
     const calculateRating = () => {
       const playerId = Number(document.getElementById('calcPlayerSelect').value);
       const wins = Number(document.getElementById('calcWinsInput').value) || 0;
       const losses = Number(document.getElementById('calcLossesInput').value) || 0;
-      const player = playersData.find(p => p.id === playerId);
+      const player = getAllPlayers().find(p => p.id === playerId);
       if (!player) return;
 
       const delta = wins * 12 - losses * 8;

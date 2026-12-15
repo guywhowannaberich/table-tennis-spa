@@ -6,7 +6,7 @@ export function renderFooter() {
           <strong>Ширээний Теннисний Клуб (SPA)</strong> — Зохион бүтээсэн: <strong>Тэмүүлэн, swe2461078</strong>.
         </p>
         <p class="is-size-7 has-text-grey">
-          Бие даасан SPA төсөл — Лабораторийн ажил №5 (2.6–2.9) | 2026 он
+          Бие даасан SPA төсөл — Лабораторийн ажил №6 (2.10–2.13) | 2026 он
         </p>
       </div>
     </footer>

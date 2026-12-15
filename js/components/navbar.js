@@ -17,6 +17,7 @@ export function renderNavbar() {
           <div class="navbar-start">
             <a class="navbar-item" href="#/">Нүүр</a>
             <a class="navbar-item" href="#/players">Тамирчид</a>
+            <a class="navbar-item" href="#/rating-calc">Тооцоолуур</a>
             <a class="navbar-item" href="#/equipment">Хэрэгсэл</a>
             <a class="navbar-item" href="#/about">Төслийн тухай</a>
           </div>

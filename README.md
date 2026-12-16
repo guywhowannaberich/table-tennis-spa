@@ -25,7 +25,7 @@ VS Code-ийн **Live Server**-ээр `src/index.html`-ийг нээж болн�
 
 ```bash
 npm run build:posters     # tournaments.json → src/img/posters/*.svg + src/data/images.json
-npm run docs              # src → docs (GitHub Pages: main /docs)
+npm run docs              # src → docs (GitHub Pages: master /docs)
 npm run build             # posters + sass + docs
 ```
 

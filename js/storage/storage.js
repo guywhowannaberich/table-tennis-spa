@@ -1,15 +1,26 @@
-import { playersData } from '../data/players.js';
-
 const PLAYERS_KEY = 'tt_custom_players_v6';
 const SQUAD_KEY = 'tt_club_squad_v6';
 
-// 2.10: Бүх тамирчдын жагсаалтыг LocalStorage + анхдагч өгөгдлөөс авах
-export function getAllPlayers() {
-  const saved = JSON.parse(localStorage.getItem(PLAYERS_KEY) || '[]');
-  return [...playersData, ...saved];
+let basePlayers = [];
+
+// js/data/players.json файлаас анхдагч өгөгдлийг fetch хийж унших
+export async function loadBasePlayers() {
+  if (basePlayers.length > 0) return basePlayers;
+  const response = await fetch('./js/data/players.json');
+  if (!response.ok) {
+    throw new Error('players.json файлыг уншиж чадсангүй');
+  }
+  basePlayers = await response.json();
+  return basePlayers;
 }
 
-// 2.12: Шинэ тамирчин бүртгэж хадгалах
+// JSON өгөгдөл + LocalStorage дээрх шинээр нэмсэн тамирчдыг нэгтгэж авах
+export function getAllPlayers() {
+  const saved = JSON.parse(localStorage.getItem(PLAYERS_KEY) || '[]');
+  return [...basePlayers, ...saved];
+}
+
+// Шинэ тамирчин бүртгэж LocalStorage-д хадгалах
 export function saveNewPlayer(newPlayer) {
   const saved = JSON.parse(localStorage.getItem(PLAYERS_KEY) || '[]');
   const all = getAllPlayers();
@@ -20,12 +31,12 @@ export function saveNewPlayer(newPlayer) {
   return playerItem;
 }
 
-// 2.11: Тэмцээнд оролцох шигшээ багийн бүрэлдэхүүн авах
+// Шигшээ багийн бүрэлдэхүүн авах
 export function getSquad() {
   return JSON.parse(localStorage.getItem(SQUAD_KEY) || '[]');
 }
 
-// Шигшээ багт тамирчин нэмэх (давхардуулахгүй)
+// Шигшээ багт тамирчин нэмэх
 export function addToSquad(player, role = 'Үндсэн тоглогч') {
   const squad = getSquad();
   if (squad.some(item => item.playerId === player.id)) {

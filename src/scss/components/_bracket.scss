@@ -1,0 +1,152 @@
+// Шигшээ хүснэгт: шат бүр багана, тоглолтууд босоо тэнцүү зайтай
+.app-bracket-wrap {
+  overflow-x: auto;
+  padding: 1rem 0.25rem 1.5rem;
+}
+.app-bracket {
+  display: flex;
+  gap: 2.25rem;
+  min-width: max-content;
+}
+.app-br-round {
+  display: flex;
+  flex-direction: column;
+  width: 210px;
+}
+.app-br-title {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-soft);
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+.app-br-matches {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 0.75rem;
+}
+.app-br-match {
+  position: relative;
+  border-radius: 10px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: transform 0.15s, box-shadow 0.15s;
+  &:hover {
+    transform: scale(1.03);
+    z-index: 2;
+    box-shadow: var(--shadow-lg);
+    .app-br-games {
+      max-height: 2rem;
+      padding: 0.25rem 0.6rem;
+    }
+  }
+  &.is-mine {
+    border: 2px solid $primaryColor;
+  }
+  &.is-bye {
+    opacity: 0.7;
+  }
+  // баруун тийш холбогч зураас
+  &::after {
+    content: "";
+    position: absolute;
+    right: -2.25rem;
+    top: 50%;
+    width: 2.25rem;
+    border-top: 2px solid var(--border);
+  }
+}
+.app-br-round:last-child .app-br-match::after,
+.app-br-champ .app-br-match::after {
+  display: none;
+}
+.app-br-side {
+  display: grid;
+  grid-template-columns: 1.4rem 1fr auto;
+  gap: 0.4rem;
+  align-items: center;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.85rem;
+  & + & {
+    border-top: 1px solid var(--border);
+  }
+  &.is-win {
+    font-weight: 800;
+    color: var(--ink);
+    background: rgba(22, 163, 74, 0.08);
+    .app-br-score {
+      color: #16a34a;
+    }
+  }
+  &.is-lose {
+    color: var(--text-soft);
+    .app-br-name {
+      text-decoration: line-through;
+      text-decoration-color: rgba(100, 116, 139, 0.5);
+    }
+  }
+  &.is-user .app-br-name {
+    color: $primaryColor;
+  }
+  &.is-bye {
+    color: var(--text-soft);
+    font-style: italic;
+  }
+}
+.app-br-seed {
+  font-size: 0.7rem;
+  color: var(--text-soft);
+  text-align: center;
+}
+.app-br-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.app-br-score {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.app-br-games {
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 0.6rem;
+  font-size: 0.72rem;
+  color: var(--text-soft);
+  background: var(--soft-bg);
+  transition: max-height 0.2s, padding 0.2s;
+}
+.app-br-trophy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.3rem;
+  padding: 1.25rem 0.75rem;
+  border-radius: 14px;
+  color: #422006;
+  background: linear-gradient(160deg, #fde68a, #f59e0b);
+  box-shadow: 0 20px 40px -20px rgba(245, 158, 11, 0.8);
+  animation: app-glow 2s ease-in-out infinite alternate;
+  i {
+    font-size: 2.4rem;
+  }
+  strong {
+    color: #422006;
+    font-size: 1.05rem;
+  }
+  small {
+    font-size: 0.75rem;
+  }
+}
+@keyframes app-glow {
+  to {
+    box-shadow: 0 20px 50px -10px rgba(245, 158, 11, 0.9);
+  }
+}

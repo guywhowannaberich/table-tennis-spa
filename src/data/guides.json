@@ -1,0 +1,80 @@
+[
+  {
+    "id": "rules", "icon": "fa-scale-balanced", "color": "#e8491d",
+    "title": { "mn": "Тоглолтын үндсэн дүрэм", "en": "Basic rules of play" },
+    "summary": { "mn": "11 оноо, сет, ээлжийн сервис — тоглолт хэрхэн явагддаг вэ.", "en": "11 points, games and serve rotation — how a match works." },
+    "sections": [
+      { "h": { "mn": "Оноо ба сет", "en": "Points and games" }, "items": {
+        "mn": ["Сет 11 оноогоор дуусна, гэхдээ 2 онооны зөрүүтэй хожих ёстой (10:10 бол 12:10, 13:11 ...).", "Тоглолт ихэвчлэн 5 сетийн 3 хожлоор, том тэмцээнд 7 сетийн 4 хожлоор явагдана.", "Сет бүрийн дараа талбайгаа солино; шийдвэрлэх сетэд аль нэг тал 5 оноо авахад дахин солино."],
+        "en": ["A game ends at 11 points, but must be won by 2 (12:10, 13:11 ...).", "Matches are usually best of 5, major events best of 7.", "Players change ends after each game, and at 5 points in the deciding game."] } },
+      { "h": { "mn": "Оноо хэзээ авах вэ", "en": "When a point is scored" }, "items": {
+        "mn": ["Өрсөлдөгч бөмбөгийг буцааж чадаагүй.", "Бөмбөг ширээний гадна, торонд тусвал.", "Чөлөөт гараа ширээн дээр тавих, ширээг хөдөлгөх."],
+        "en": ["The opponent fails to return the ball.", "The ball lands off the table or in the net.", "Touching the table with the free hand or moving the table."] } }
+    ]
+  },
+  {
+    "id": "serve", "icon": "fa-table-tennis-paddle-ball", "color": "#1d4ed8",
+    "title": { "mn": "Сервисийн дүрэм", "en": "Service rules" },
+    "summary": { "mn": "16 см шидэлт, ширээний ард, нуухгүй — зөв сервис хийх.", "en": "16 cm toss, behind the end line, no hiding — serving correctly." },
+    "sections": [
+      { "h": { "mn": "Зөв сервис", "en": "A legal serve" }, "items": {
+        "mn": ["Бөмбөгийг алгаа дэлгэн байрлуулж, дор хаяж 16 см өндөр босоо шидэнэ.", "Бөмбөгийг ширээний ар шугамаас цааш, ширээний түвшнээс дээр цохино.", "Сервисийг өрсөлдөгч болон шүүгчээс нууж болохгүй."],
+        "en": ["Rest the ball on an open palm and toss it at least 16 cm vertically.", "Strike it behind the end line and above table level.", "The serve must not be hidden from the opponent or umpire."] } },
+      { "h": { "mn": "Ээлж", "en": "Rotation" }, "items": {
+        "mn": ["Тоглогч бүр 2 сервис ээлжлэн хийнэ.", "10:10 болсны дараа 1, 1 сервисээр солино.", "Сервис торонд хүрээд зөв талд унавал дахин хийнэ (let)."],
+        "en": ["Each player serves 2 points in turn.", "From 10:10 serves alternate every point.", "A serve touching the net and landing correctly is replayed (let)."] } }
+    ]
+  },
+  {
+    "id": "doubles", "icon": "fa-people-group", "color": "#16a34a",
+    "title": { "mn": "Хосын тоглолт", "en": "Doubles" },
+    "summary": { "mn": "Ээлжлэн цохих, диагональ сервис, хос бүрдүүлэх.", "en": "Alternate hitting, diagonal serve, forming a pair." },
+    "sections": [
+      { "h": { "mn": "Хосын онцлог", "en": "Doubles specifics" }, "items": {
+        "mn": ["Хосын гишүүд бөмбөгийг заавал ээлжлэн цохино.", "Сервис баруун талын хагасаас өрсөлдөгчийн баруун хагас руу диагональ хийгдэнэ.", "Холимог хос нь нэг эрэгтэй, нэг эмэгтэй тамирчнаас бүрдэнэ."],
+        "en": ["Partners must hit the ball alternately.", "The serve goes diagonally from the right half to the opponent's right half.", "Mixed doubles pairs consist of one man and one woman."] } },
+      { "h": { "mn": "Бүртгэл", "en": "Registration" }, "items": {
+        "mn": ["Хосын төрөлд бүртгүүлэхдээ хамтрагчийн нэрийг заавал оруулна.", "Бүртгэлийн хураамжийг хос хувааж төлж болно."],
+        "en": ["Enter your partner's name when registering for doubles.", "The pair may split the entry fee."] } }
+    ]
+  },
+  {
+    "id": "equipment", "icon": "fa-toolbox", "color": "#7c3aed",
+    "title": { "mn": "Тоног төхөөрөмж", "en": "Equipment" },
+    "summary": { "mn": "Цохиур, резин, бөмбөг, ширээний стандарт хэмжээ.", "en": "Racket, rubbers, ball and table standards." },
+    "sections": [
+      { "h": { "mn": "Стандарт", "en": "Standards" }, "items": {
+        "mn": ["Ширээ: 274 × 152.5 см, өндөр 76 см, тор 15.25 см.", "Бөмбөг: 40 мм, 2.7 г, цагаан эсвэл улбар шар, 3 одтой.", "Цохиурын нэг тал улаан, нөгөө тал нь хар эсвэл өөр зөвшөөрөгдсөн өнгөтэй резинтэй байна."],
+        "en": ["Table: 274 × 152.5 cm, 76 cm high, net 15.25 cm.", "Ball: 40 mm, 2.7 g, white or orange, 3-star.", "One side of the racket red, the other black or another approved colour."] } },
+      { "h": { "mn": "Хувцас", "en": "Clothing" }, "items": {
+        "mn": ["Бөмбөгтэй ижил өнгийн цамц өмсөхгүй.", "Спортын пүүз заавал өмсөнө."],
+        "en": ["Do not wear a shirt the same colour as the ball.", "Sports shoes are required."] } }
+    ]
+  },
+  {
+    "id": "registration", "icon": "fa-clipboard-check", "color": "#0891b2",
+    "title": { "mn": "Бүртгэлийн журам", "en": "Registration procedure" },
+    "summary": { "mn": "Хэрхэн бүртгүүлэх, хүлээлгийн жагсаалт, цуцлах.", "en": "How to register, waiting list and cancellation." },
+    "sections": [
+      { "h": { "mn": "Алхам", "en": "Steps" }, "items": {
+        "mn": ["Сайтад бүртгүүлж нэвтэрнэ, профайлдаа хүйс, төрсөн он, чансаагаа оруулна.", "Тэмцээний хуудаснаас төрлөө сонгож «Бүртгүүлэх» дарна.", "Бүртгэлийн дугаар бүхий тасалбар профайлд хадгалагдана."],
+        "en": ["Sign up and log in, add gender, birth year and rating to your profile.", "Choose an event on the tournament page and click Register.", "A ticket with your registration number is saved in your profile."] } },
+      { "h": { "mn": "Хүлээлгийн жагсаалт", "en": "Waiting list" }, "items": {
+        "mn": ["Төрлийн суудал дүүрсэн бол хүлээлгийн жагсаалтад орно.", "Хэн нэгэн цуцалбал хүлээлгийн эхний тамирчин автоматаар баталгаажна.", "Бүртгэлийн эцсийн хугацаа хүртэл цуцлах боломжтой."],
+        "en": ["When an event is full you join the waiting list.", "If someone cancels, the first player on the list is confirmed automatically.", "You can cancel until the registration deadline."] } }
+    ]
+  },
+  {
+    "id": "rating", "icon": "fa-chart-line", "color": "#ca8a04",
+    "title": { "mn": "Чансааны систем (Elo)", "en": "Rating system (Elo)" },
+    "summary": { "mn": "Хожил, хожигдлоор оноо хэрхэн өөрчлөгдөх вэ.", "en": "How wins and losses change your points." },
+    "sections": [
+      { "h": { "mn": "Тооцоо", "en": "Calculation" }, "items": {
+        "mn": ["Хожих магадлал: E = 1 / (1 + 10^((Rб − Rа)/400)).", "Шинэ чансаа: R' = R + K × (S − E), хожвол S = 1, хожигдвол S = 0.", "K коэффициент: 2100-аас доош 32, 2100–2399 бол 24, 2400-аас дээш 16."],
+        "en": ["Win expectancy: E = 1 / (1 + 10^((Rb − Ra)/400)).", "New rating: R' = R + K × (S − E), S = 1 for a win, 0 for a loss.", "K factor: 32 below 2100, 24 for 2100–2399, 16 from 2400."] } },
+      { "h": { "mn": "Зөвлөгөө", "en": "Tips" }, "items": {
+        "mn": ["Өндөр чансаатай тамирчныг хожвол их оноо нэмэгдэнэ.", "Тооцоолуур хуудаснаас өөрийн тоглолтыг туршиж үзээрэй."],
+        "en": ["Beating a higher-rated player earns more points.", "Try your own matches on the Calculator page."] } }
+    ]
+  }
+]

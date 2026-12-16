@@ -1,0 +1,155 @@
+{
+  "winter-open-2027": [
+    {
+      "kind": "poster",
+      "thumb": "./img/posters/winter-open-2027-poster.svg",
+      "full": "./img/posters/winter-open-2027-poster.svg"
+    },
+    {
+      "kind": "schedule",
+      "thumb": "./img/posters/winter-open-2027-schedule.svg",
+      "full": "./img/posters/winter-open-2027-schedule.svg"
+    },
+    {
+      "kind": "prize",
+      "thumb": "./img/posters/winter-open-2027-prize.svg",
+      "full": "./img/posters/winter-open-2027-prize.svg"
+    }
+  ],
+  "national-2027": [
+    {
+      "kind": "poster",
+      "thumb": "./img/posters/national-2027-poster.svg",
+      "full": "./img/posters/national-2027-poster.svg"
+    },
+    {
+      "kind": "schedule",
+      "thumb": "./img/posters/national-2027-schedule.svg",
+      "full": "./img/posters/national-2027-schedule.svg"
+    },
+    {
+      "kind": "prize",
+      "thumb": "./img/posters/national-2027-prize.svg",
+      "full": "./img/posters/national-2027-prize.svg"
+    }
+  ],
+  "youth-cup-2027": [
+    {
+      "kind": "poster",
+      "thumb": "./img/posters/youth-cup-2027-poster.svg",
+      "full": "./img/posters/youth-cup-2027-poster.svg"
+    },
+    {
+      "kind": "schedule",
+      "thumb": "./img/posters/youth-cup-2027-schedule.svg",
+      "full": "./img/posters/youth-cup-2027-schedule.svg"
+    },
+    {
+      "kind": "prize",
+      "thumb": "./img/posters/youth-cup-2027-prize.svg",
+      "full": "./img/posters/youth-cup-2027-prize.svg"
+    }
+  ],
+  "erdenet-copper-cup": [
+    {
+      "kind": "poster",
+      "thumb": "./img/posters/erdenet-copper-cup-poster.svg",
+      "full": "./img/posters/erdenet-copper-cup-poster.svg"
+    },
+    {
+      "kind": "schedule",
+      "thumb": "./img/posters/erdenet-copper-cup-schedule.svg",
+      "full": "./img/posters/erdenet-copper-cup-schedule.svg"
+    },
+    {
+      "kind": "prize",
+      "thumb": "./img/posters/erdenet-copper-cup-prize.svg",
+      "full": "./img/posters/erdenet-copper-cup-prize.svg"
+    }
+  ],
+  "veterans-2026": [
+    {
+      "kind": "poster",
+      "thumb": "./img/posters/veterans-2026-poster.svg",
+      "full": "./img/posters/veterans-2026-poster.svg"
+    },
+    {
+      "kind": "schedule",
+      "thumb": "./img/posters/veterans-2026-schedule.svg",
+      "full": "./img/posters/veterans-2026-schedule.svg"
+    },
+    {
+      "kind": "prize",
+      "thumb": "./img/posters/veterans-2026-prize.svg",
+      "full": "./img/posters/veterans-2026-prize.svg"
+    }
+  ],
+  "dornod-league-2027": [
+    {
+      "kind": "poster",
+      "thumb": "./img/posters/dornod-league-2027-poster.svg",
+      "full": "./img/posters/dornod-league-2027-poster.svg"
+    },
+    {
+      "kind": "schedule",
+      "thumb": "./img/posters/dornod-league-2027-schedule.svg",
+      "full": "./img/posters/dornod-league-2027-schedule.svg"
+    },
+    {
+      "kind": "prize",
+      "thumb": "./img/posters/dornod-league-2027-prize.svg",
+      "full": "./img/posters/dornod-league-2027-prize.svg"
+    }
+  ],
+  "gobi-open-2027": [
+    {
+      "kind": "poster",
+      "thumb": "./img/posters/gobi-open-2027-poster.svg",
+      "full": "./img/posters/gobi-open-2027-poster.svg"
+    },
+    {
+      "kind": "schedule",
+      "thumb": "./img/posters/gobi-open-2027-schedule.svg",
+      "full": "./img/posters/gobi-open-2027-schedule.svg"
+    },
+    {
+      "kind": "prize",
+      "thumb": "./img/posters/gobi-open-2027-prize.svg",
+      "full": "./img/posters/gobi-open-2027-prize.svg"
+    }
+  ],
+  "khuvsgul-summer-2027": [
+    {
+      "kind": "poster",
+      "thumb": "./img/posters/khuvsgul-summer-2027-poster.svg",
+      "full": "./img/posters/khuvsgul-summer-2027-poster.svg"
+    },
+    {
+      "kind": "schedule",
+      "thumb": "./img/posters/khuvsgul-summer-2027-schedule.svg",
+      "full": "./img/posters/khuvsgul-summer-2027-schedule.svg"
+    },
+    {
+      "kind": "prize",
+      "thumb": "./img/posters/khuvsgul-summer-2027-prize.svg",
+      "full": "./img/posters/khuvsgul-summer-2027-prize.svg"
+    }
+  ],
+  "club-league-2026": [
+    {
+      "kind": "poster",
+      "thumb": "./img/posters/club-league-2026-poster.svg",
+      "full": "./img/posters/club-league-2026-poster.svg"
+    },
+    {
+      "kind": "schedule",
+      "thumb": "./img/posters/club-league-2026-schedule.svg",
+      "full": "./img/posters/club-league-2026-schedule.svg"
+    },
+    {
+      "kind": "prize",
+      "thumb": "./img/posters/club-league-2026-prize.svg",
+      "full": "./img/posters/club-league-2026-prize.svg"
+    }
+  ]
+}

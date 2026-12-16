@@ -1,0 +1,238 @@
+// 2 мөртэй толгой: дээд мөр (хайлт, лого, хэл, горим, нэвтрэх), доод мөр (цэс)
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--page-bg) 88%, transparent);
+  backdrop-filter: saturate(1.6) blur(14px);
+  border-bottom: 1px solid var(--border);
+  transition: transform 0.3s ease;
+  &.is-compact {
+    transform: translateY(calc(-1 * var(--topbar-h)));
+  }
+}
+.app-topbar {
+  height: var(--topbar-h);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+}
+.app-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 2.5rem;
+  min-width: 2.5rem;
+  justify-content: center;
+  padding: 0 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+  justify-self: start;
+  &:hover {
+    border-color: $primaryColor;
+    color: $primaryColor;
+    transform: translateY(-1px);
+  }
+}
+.app-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--ink);
+  img {
+    transition: transform 0.6s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  &:hover img {
+    transform: rotate(-25deg) scale(1.06);
+  }
+}
+.app-logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+  strong {
+    font-size: 1.35rem;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  em {
+    font-style: normal;
+    color: $primaryColor;
+  }
+  small {
+    font-size: 0.7rem;
+    color: var(--text-soft);
+    font-weight: 600;
+  }
+}
+.app-top-right {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.app-auth {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.app-login-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  color: var(--ink);
+  position: relative;
+  padding: 0.25rem 0.4rem;
+  i {
+    font-size: 1.4rem;
+  }
+  &:hover {
+    color: $primaryColor;
+  }
+}
+.app-user span {
+  max-width: 10rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.app-nav-avatar {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.app-badge {
+  position: absolute;
+  top: -4px;
+  left: 22px;
+  min-width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 999px;
+  background: $primaryColor;
+  color: #fff !important;
+  font-size: 0.68rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  padding: 0 0.25rem;
+  box-shadow: 0 0 0 2px var(--page-bg);
+}
+.app-header .navbar-burger {
+  display: none;
+  color: var(--ink);
+  margin: 0;
+}
+
+.app-navbar {
+  border-top: 1px solid var(--border);
+}
+.app-navbar-links {
+  display: flex;
+  justify-content: center;
+  gap: 0.25rem;
+  height: var(--navbar-h);
+  align-items: center;
+  overflow-x: auto;
+  scrollbar-width: none;
+  .navbar-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--ink);
+    white-space: nowrap;
+    position: relative;
+    background: transparent;
+    i {
+      color: var(--text-soft);
+      transition: color 0.15s;
+    }
+    &:hover {
+      background: var(--hover-bg);
+      color: $primaryColor;
+      i {
+        color: $primaryColor;
+      }
+    }
+    &.is-active {
+      background: $primaryColor;
+      color: #fff;
+      i {
+        color: #fff;
+      }
+    }
+  }
+}
+
+@media (max-width: 1023px) {
+  .app-logo-text small,
+  .app-user span,
+  .app-logout span:not(.icon) {
+    display: none;
+  }
+}
+@media (max-width: 768px) {
+  :root {
+    --topbar-h: 3.75rem;
+  }
+  .app-topbar {
+    grid-template-columns: auto 1fr auto;
+  }
+  .app-logo {
+    justify-self: center;
+    img {
+      width: 38px;
+      height: 38px;
+    }
+  }
+  .app-logo-text strong {
+    font-size: 1.1rem;
+  }
+  .app-lang span,
+  .app-register-btn,
+  .app-login-link:not(.app-user) span,
+  .app-logout {
+    display: none !important;
+  }
+  .app-header .navbar-burger {
+    display: flex;
+  }
+  .app-header.is-compact {
+    transform: none;
+  }
+  .app-navbar {
+    display: none;
+    &.is-active {
+      display: block;
+    }
+  }
+  .app-navbar-links {
+    flex-direction: column;
+    align-items: stretch;
+    height: auto;
+    padding-block: 0.75rem;
+    .navbar-item {
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+    }
+  }
+}
+@media (max-width: 420px) {
+  .app-logo-text {
+    display: none;
+  }
+}

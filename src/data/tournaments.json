@@ -1,0 +1,159 @@
+[
+  {
+    "id": "winter-open-2027",
+    "name": { "mn": "Өвлийн нээлттэй аварга 2027", "en": "Winter Open Championship 2027" },
+    "level": "open", "mapId": "MN1", "color": "#e8491d",
+    "city": { "mn": "Улаанбаатар", "en": "Ulaanbaatar" },
+    "venue": { "mn": "Champion спорт цогцолбор, 16 ширээ", "en": "Champion sports complex, 16 tables" },
+    "organizer": { "mn": "Ping Pong MN нийгэмлэг", "en": "Ping Pong MN community" },
+    "regOpens": "2026-11-15", "regDeadline": "2027-01-10", "start": "2027-01-17", "end": "2027-01-19",
+    "fee": 30000, "prize": 5000000, "bestOf": 5,
+    "categories": [
+      { "id": "ms", "capacity": 32 }, { "id": "ws", "capacity": 16 },
+      { "id": "md", "capacity": 12 }, { "id": "xd", "capacity": 12 }
+    ],
+    "seeds": {
+      "ms": [1, 2, 8, 15, 4, 13, 22, 20, 18, 6, 24],
+      "ws": [3, 23, 7, 12, 9, 5, 14, 21],
+      "md": [[1, 2], [8, 15], [4, 24], [13, 22]],
+      "xd": [[2, 7], [8, 3], [15, 23], [10, 17]]
+    },
+    "text": { "mn": "Жилийн хамгийн том нээлттэй тэмцээн. Чансаа харгалзахгүй хэн ч оролцох боломжтой. Ганцаарчилсан, хос, холимог хосын төрөлтэй.", "en": "The biggest open event of the year. Anyone can enter regardless of rating, with singles, doubles and mixed doubles." },
+    "schedule": [
+      { "day": "2027-01-17", "time": "09:00", "text": { "mn": "Нээлт, хэсгийн тоглолтууд", "en": "Opening, early rounds" } },
+      { "day": "2027-01-18", "time": "10:00", "text": { "mn": "Хос, холимог хосын тоглолт", "en": "Doubles and mixed doubles" } },
+      { "day": "2027-01-19", "time": "14:00", "text": { "mn": "Финал, шагнал гардуулах", "en": "Finals and awards" } }
+    ]
+  },
+  {
+    "id": "national-2027",
+    "name": { "mn": "Улсын аварга шалгаруулах тэмцээн 2027", "en": "National Championship 2027" },
+    "level": "national", "mapId": "MN1", "color": "#1d4ed8",
+    "city": { "mn": "Улаанбаатар", "en": "Ulaanbaatar" },
+    "venue": { "mn": "Төв спорт ордон", "en": "Central sports palace" },
+    "organizer": { "mn": "Ping Pong MN нийгэмлэг", "en": "Ping Pong MN community" },
+    "regOpens": "2026-12-01", "regDeadline": "2027-03-01", "start": "2027-03-20", "end": "2027-03-24",
+    "fee": 50000, "prize": 12000000, "bestOf": 7, "minRating": 1900,
+    "categories": [
+      { "id": "ms", "capacity": 32 }, { "id": "ws", "capacity": 32 },
+      { "id": "md", "capacity": 16 }, { "id": "wd", "capacity": 16 }, { "id": "xd", "capacity": 16 }
+    ],
+    "seeds": {
+      "ms": [1, 8, 2, 15, 10, 4, 13, 22, 20],
+      "ws": [3, 23, 7, 12, 9, 17, 5, 14],
+      "md": [[1, 15], [2, 8]],
+      "wd": [[3, 7], [23, 12]],
+      "xd": [[1, 23], [8, 3]]
+    },
+    "text": { "mn": "Улсын аваргын цол олгох тэмцээн. Оролцогчийн чансаа 1900-аас дээш байх шаардлагатай. Тоглолт 7 сетийн 4 хожлоор.", "en": "Awards the national champion title. A rating of at least 1900 is required. Matches are best of 7." },
+    "schedule": [
+      { "day": "2027-03-20", "time": "09:00", "text": { "mn": "Нээлт, хэсгийн шат", "en": "Opening, group stage" } },
+      { "day": "2027-03-22", "time": "10:00", "text": { "mn": "Хосын төрлүүд", "en": "Doubles events" } },
+      { "day": "2027-03-24", "time": "15:00", "text": { "mn": "Финал", "en": "Finals" } }
+    ]
+  },
+  {
+    "id": "youth-cup-2027",
+    "name": { "mn": "Өсвөрийн цом U18 — 2027", "en": "Youth Cup U18 — 2027" },
+    "level": "youth", "mapId": "MN037", "color": "#16a34a",
+    "city": { "mn": "Дархан", "en": "Darkhan" },
+    "venue": { "mn": "Дархан спортын ордон", "en": "Darkhan sports palace" },
+    "organizer": { "mn": "Дархан Дрэгон клуб", "en": "Darkhan Dragon Club" },
+    "regOpens": "2026-12-01", "regDeadline": "2027-01-31", "start": "2027-02-07", "end": "2027-02-08",
+    "fee": 15000, "prize": 2000000, "bestOf": 5, "minBirthYear": 2009,
+    "categories": [ { "id": "u18b", "capacity": 16 }, { "id": "u18g", "capacity": 16 } ],
+    "seeds": { "u18b": [6, 16], "u18g": [11, 19] },
+    "text": { "mn": "2009 болон түүнээс хойш төрсөн өсвөр тамирчдын тэмцээн. Шилдэг 4 тамирчин өсвөрийн шигшээ багийн сонгон шалгаруулалтад орно.", "en": "For players born in 2009 or later. The top 4 qualify for the youth national team trials." },
+    "schedule": [
+      { "day": "2027-02-07", "time": "10:00", "text": { "mn": "Хүү, охидын эхний шат", "en": "Boys' and girls' early rounds" } },
+      { "day": "2027-02-08", "time": "13:00", "text": { "mn": "Хагас финал, финал", "en": "Semi-finals and finals" } }
+    ]
+  },
+  {
+    "id": "erdenet-copper-cup",
+    "name": { "mn": "Эрдэнэт Зэсийн цом", "en": "Erdenet Copper Cup" },
+    "level": "open", "mapId": "MN035", "color": "#b45309",
+    "city": { "mn": "Эрдэнэт", "en": "Erdenet" },
+    "venue": { "mn": "Уурхайчдын ордон", "en": "Miners' palace" },
+    "organizer": { "mn": "Эрдэнэт Зэс клуб", "en": "Erdenet Copper Club" },
+    "regOpens": "2026-11-01", "regDeadline": "2026-12-15", "start": "2026-12-20", "end": "2026-12-21",
+    "fee": 20000, "prize": 3000000, "bestOf": 5,
+    "categories": [ { "id": "ms", "capacity": 16 }, { "id": "ws", "capacity": 8 } ],
+    "seeds": { "ms": [10, 4, 13, 20, 24, 18, 22, 6, 16, 2], "ws": [5, 17, 12, 9, 14, 21] },
+    "text": { "mn": "Эрдэнэт хотын уламжлалт тэмцээн. Бүртгэл хаагдсан, удахгүй эхэлнэ.", "en": "Erdenet's traditional tournament. Registration is closed and play starts soon." },
+    "schedule": [
+      { "day": "2026-12-20", "time": "10:00", "text": { "mn": "Эхний шат", "en": "Early rounds" } },
+      { "day": "2026-12-21", "time": "14:00", "text": { "mn": "Финал", "en": "Finals" } }
+    ]
+  },
+  {
+    "id": "veterans-2026",
+    "name": { "mn": "Ахмадын аварга 2026 (40+)", "en": "Veterans Championship 2026 (40+)" },
+    "level": "veteran", "mapId": "MN1", "color": "#7c3aed",
+    "city": { "mn": "Улаанбаатар", "en": "Ulaanbaatar" },
+    "venue": { "mn": "Spin Masters академи", "en": "Spin Masters Academy" },
+    "organizer": { "mn": "Spin Masters академи", "en": "Spin Masters Academy" },
+    "regOpens": "2026-10-01", "regDeadline": "2026-12-05", "start": "2026-12-13", "end": "2026-12-16",
+    "fee": 25000, "prize": 1500000, "bestOf": 5, "maxBirthYear": 1986,
+    "categories": [ { "id": "vet", "capacity": 16 } ],
+    "seeds": { "vet": [15, 17, 24] },
+    "text": { "mn": "1986 болон түүнээс өмнө төрсөн тамирчдын холимог төрөл. Тэмцээн дууссан.", "en": "Mixed event for players born in 1986 or earlier. The tournament is finished." },
+    "schedule": [ { "day": "2026-12-13", "time": "10:00", "text": { "mn": "Бүх тоглолт", "en": "All matches" } } ]
+  },
+  {
+    "id": "dornod-league-2027",
+    "name": { "mn": "Дорнод бүсийн лиг 2027", "en": "Eastern Region League 2027" },
+    "level": "regional", "mapId": "MN061", "color": "#0891b2",
+    "city": { "mn": "Чойбалсан", "en": "Choibalsan" },
+    "venue": { "mn": "Хэрлэн спорт заал", "en": "Kherlen sports hall" },
+    "organizer": { "mn": "Дорнод Нар клуб", "en": "Dornod Sun Club" },
+    "regOpens": "2026-12-10", "regDeadline": "2027-02-14", "start": "2027-02-21", "end": "2027-02-22",
+    "fee": 15000, "prize": 1800000, "bestOf": 5,
+    "categories": [ { "id": "ms", "capacity": 16 }, { "id": "ws", "capacity": 16 } ],
+    "seeds": { "ms": [22, 13], "ws": [14, 21] },
+    "text": { "mn": "Зүүн бүсийн аймгуудын тамирчдын лиг. Бусад бүсийн тамирчид ч оролцож болно.", "en": "League for eastern provinces. Players from other regions are welcome." },
+    "schedule": [ { "day": "2027-02-21", "time": "10:00", "text": { "mn": "Лигийн тоглолтууд", "en": "League matches" } } ]
+  },
+  {
+    "id": "gobi-open-2027",
+    "name": { "mn": "Говийн нээлттэй тэмцээн", "en": "Gobi Open" },
+    "level": "open", "mapId": "MN053", "color": "#ca8a04",
+    "city": { "mn": "Даланзадгад", "en": "Dalanzadgad" },
+    "venue": { "mn": "Аймгийн спорт заал", "en": "Provincial sports hall" },
+    "organizer": { "mn": "Говийн Салхи клуб", "en": "Gobi Wind Club" },
+    "regOpens": "2027-02-01", "regDeadline": "2027-04-15", "start": "2027-04-25", "end": "2027-04-26",
+    "fee": 20000, "prize": 2500000, "bestOf": 5,
+    "categories": [ { "id": "ms", "capacity": 16 }, { "id": "ws", "capacity": 16 }, { "id": "xd", "capacity": 8 } ],
+    "seeds": {},
+    "text": { "mn": "Говийн бүсийн хаврын нээлттэй тэмцээн. Бүртгэл 2027 оны 2-р сарын 1-нд нээгдэнэ.", "en": "Spring open of the Gobi region. Registration opens on 1 February 2027." },
+    "schedule": [ { "day": "2027-04-25", "time": "10:00", "text": { "mn": "Нээлт", "en": "Opening" } } ]
+  },
+  {
+    "id": "khuvsgul-summer-2027",
+    "name": { "mn": "Хөвсгөлийн зуны наадам", "en": "Khuvsgul Summer Festival" },
+    "level": "open", "mapId": "MN041", "color": "#0d9488",
+    "city": { "mn": "Мөрөн", "en": "Murun" },
+    "venue": { "mn": "Хөвсгөл нуурын эрэг, задгай талбай", "en": "Lake Khuvsgul shore, outdoor arena" },
+    "organizer": { "mn": "Хөвсгөл Нуур клуб", "en": "Khuvsgul Lake Club" },
+    "regOpens": "2027-03-01", "regDeadline": "2027-06-30", "start": "2027-07-10", "end": "2027-07-12",
+    "fee": 25000, "prize": 4000000, "bestOf": 5,
+    "categories": [ { "id": "ms", "capacity": 32 }, { "id": "ws", "capacity": 32 }, { "id": "md", "capacity": 16 }, { "id": "xd", "capacity": 16 } ],
+    "seeds": {},
+    "text": { "mn": "Нуурын эрэг дээрх задгай тэмцээн, гэр бүлийн арга хэмжээтэй. Бүртгэл 3-р сард нээгдэнэ.", "en": "Outdoor tournament on the lake shore with family activities. Registration opens in March." },
+    "schedule": [ { "day": "2027-07-10", "time": "11:00", "text": { "mn": "Наадмын нээлт", "en": "Festival opening" } } ]
+  },
+  {
+    "id": "club-league-2026",
+    "name": { "mn": "Клубуудын лиг 2026", "en": "Club League 2026" },
+    "level": "regional", "mapId": "MN1", "color": "#475569",
+    "city": { "mn": "Улаанбаатар", "en": "Ulaanbaatar" },
+    "venue": { "mn": "Өсвөрийн спортын төв", "en": "Youth Sports Center" },
+    "organizer": { "mn": "Ping Pong MN нийгэмлэг", "en": "Ping Pong MN community" },
+    "regOpens": "2026-09-01", "regDeadline": "2026-10-20", "start": "2026-11-07", "end": "2026-11-09",
+    "fee": 20000, "prize": 2000000, "bestOf": 5,
+    "categories": [ { "id": "ms", "capacity": 16 }, { "id": "ws", "capacity": 8 } ],
+    "seeds": { "ms": [1, 2, 8, 15, 10, 4, 6, 13], "ws": [3, 23, 7, 5, 11, 19] },
+    "text": { "mn": "Улаанбаатарын клубуудын намрын лиг. Тэмцээн дууссан, шигшээ хүснэгт, үр дүнг харж болно.", "en": "Autumn league of Ulaanbaatar clubs. Finished — see the bracket and results." },
+    "schedule": [ { "day": "2026-11-07", "time": "10:00", "text": { "mn": "Бүх тоглолт", "en": "All matches" } } ]
+  }
+]

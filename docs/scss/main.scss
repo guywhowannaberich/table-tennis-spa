@@ -1,0 +1,55 @@
+// Bulma 1.x-ийг өөрийн өнгө, фонтоор тохируулж ачаална
+@use "../../node_modules/bulma/sass" with (
+  $primary: #e8491d,
+  $link: #d8401a,
+  $family-primary: "Montserrat, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+  $radius: 10px,
+  $radius-large: 16px
+);
+
+// Ping Pong MN — өнгө: бөмбөгний улбар шар + шөнийн хар хөх
+$primaryColor: #e8491d;
+$inkColor: #0f172a;
+$tableBlue: #1e3a8a;
+
+:root {
+  --border: #e5e7eb;
+  --sidebar-width: clamp(240px, 20vw, 290px);
+  --text-soft: #64748b;
+  --hover-bg: #fff4ef;
+  --overlay: rgba(15, 23, 42, 0.55);
+  --ink: #{$inkColor};
+  --page-bg: #ffffff;
+  --soft-bg: #f8fafc;
+  --card-bg: #ffffff;
+  --primary: #{$primaryColor};
+  --table-blue: #{$tableBlue};
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px -14px rgba(15, 23, 42, 0.25);
+  --shadow-lg: 0 30px 60px -30px rgba(15, 23, 42, 0.5);
+  --topbar-h: 4.25rem;
+  --navbar-h: 3.25rem;
+
+}
+
+// Харанхуй горим 2 янзаар асна — (1) систем dark бөгөөд хэрэглэгч "цайвар" сонгоогүй үед,
+// (2) хэрэглэгч товчоор "харанхуй" сонгосон үед (html[data-theme="dark"]).
+@mixin dark {
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) {
+      @content;
+    }
+  }
+  html[data-theme="dark"] {
+    @content;
+  }
+}
+
+@import "./components/navbar";
+@import "./components/home";
+@import "./components/tournament";
+@import "./components/bracket";
+@import "./components/map";
+@import "./components/modal";
+@import "./components/profile";
+@import "./layouts/sidebarPageLayout";
+@import "./theme";

@@ -1,0 +1,187 @@
+// 2.10 Монголын газрын зураг
+.app-map-box {
+  position: relative;
+}
+.app-map {
+  position: relative;
+  svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+  }
+  path {
+    fill: #e2e8f0;
+    stroke: #fff;
+    stroke-width: 1.5;
+    transition: fill 0.2s, transform 0.2s;
+    outline: none;
+    &.is-has {
+      fill: #fdba74;
+      cursor: pointer;
+    }
+    &.is-open {
+      fill: $primaryColor;
+      cursor: pointer;
+    }
+    &.is-has:hover,
+    &.is-open:hover,
+    &:focus-visible {
+      fill: #9a3412;
+    }
+    &.is-selected {
+      fill: #1e3a8a;
+    }
+  }
+}
+.app-pin {
+  pointer-events: none;
+  circle {
+    fill: #0f172a;
+    stroke: #fff;
+    stroke-width: 2;
+  }
+  text {
+    fill: #fff;
+    font-size: 12px;
+    font-weight: 800;
+  }
+}
+.app-pin-pulse {
+  fill: $primaryColor !important;
+  stroke: none !important;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: app-pulse 1.8s ease-out infinite;
+}
+@keyframes app-pulse {
+  from {
+    transform: scale(0.8);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+.app-map-tip {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  background: #0f172a;
+  color: #fff;
+  font-size: 0.82rem;
+  box-shadow: var(--shadow-lg);
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - 12px));
+  strong {
+    color: #fff;
+    display: block;
+  }
+}
+.app-map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.82rem;
+  color: var(--text-soft);
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  i {
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 4px;
+    display: inline-block;
+  }
+}
+.app-map-hint {
+  font-size: 0.82rem;
+  color: var(--text-soft);
+  margin-top: 0.75rem;
+}
+.app-overview-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+.app-club-list li,
+.app-info-clubs li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.55rem 0;
+  border-bottom: 1px dashed var(--border);
+  i {
+    color: $primaryColor;
+    margin-top: 0.25rem;
+  }
+  span {
+    display: flex;
+    flex-direction: column;
+  }
+  strong {
+    color: var(--ink);
+  }
+  small {
+    color: var(--text-soft);
+    font-size: 0.8rem;
+  }
+}
+@include dark {
+  .app-map path {
+    fill: #1e293b;
+    stroke: #0b1120;
+    &.is-has {
+      fill: #9a3412;
+    }
+    &.is-open {
+      fill: $primaryColor;
+    }
+    &.is-has:hover,
+    &.is-open:hover {
+      fill: #fdba74;
+    }
+  }
+}
+.app-map-legend i {
+  background: #e2e8f0;
+  &.is-open {
+    background: $primaryColor;
+  }
+  &.is-has {
+    background: #fdba74;
+  }
+}
+.app-overview-stats {
+  grid-template-columns: repeat(4, 1fr);
+  > div {
+    display: flex;
+    flex-direction: column;
+    padding: 0.75rem;
+    border-radius: 12px;
+    background: var(--soft-bg);
+    text-align: center;
+  }
+  strong {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: $primaryColor;
+  }
+  span {
+    font-size: 0.75rem;
+    color: var(--text-soft);
+  }
+}
+.app-club-list li {
+  justify-content: space-between;
+  b {
+    color: $primaryColor;
+  }
+}

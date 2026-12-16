@@ -1,0 +1,653 @@
+// ---------- Тэмцээний карт ----------
+.app-tcard {
+  --accent: #{$primaryColor};
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--bulma-radius-large);
+  overflow: hidden;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s, box-shadow 0.25s;
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    .app-tcard-poster img {
+      transform: scale(1.06);
+    }
+  }
+  h3 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1.25;
+    margin: 0.5rem 0 0.6rem;
+    a {
+      color: var(--ink);
+    }
+    a:hover {
+      color: var(--accent);
+    }
+  }
+}
+.app-tcard-poster {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  padding: 0;
+  cursor: zoom-in;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--accent), #0f172a);
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 0.5s;
+  }
+}
+.app-tcard-level {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.7);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  backdrop-filter: blur(4px);
+}
+.app-tcard-zoom {
+  position: absolute;
+  bottom: 0.75rem;
+  right: 0.75rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: #0f172a;
+  box-shadow: var(--shadow-sm);
+}
+.app-tcard-body {
+  padding: 1.1rem 1.25rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  border-top: 4px solid var(--accent);
+  > .button {
+    margin-top: auto !important;
+  }
+  .tags {
+    margin-bottom: 0;
+  }
+}
+.app-tcard-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.app-tcard-deadline {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+.app-tcard-meta {
+  display: grid;
+  gap: 0.3rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+  li {
+    display: flex;
+    gap: 0.55rem;
+    align-items: baseline;
+  }
+  i {
+    color: var(--accent);
+    width: 1rem;
+    text-align: center;
+  }
+}
+
+// ---------- Тэмцээний дэлгэрэнгүй ----------
+.app-tr-hero {
+  --accent: #{$primaryColor};
+  color: #fff;
+  padding: 2.5rem 0;
+  background:
+    radial-gradient(600px 300px at 90% 0%, rgba(255, 255, 255, 0.18), transparent 70%),
+    linear-gradient(120deg, var(--accent), color-mix(in srgb, var(--accent) 35%, #0f172a));
+  .app-back {
+    color: #fff;
+  }
+  h1 {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin: 0.5rem 0;
+  }
+}
+.app-tr-hero-grid {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 2rem;
+  align-items: center;
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+.app-tr-poster {
+  position: relative;
+  border: 0;
+  padding: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: zoom-in;
+  aspect-ratio: 3 / 4;
+  box-shadow: 0 25px 50px -20px rgba(0, 0, 0, 0.6);
+  transform: rotate(-3deg);
+  transition: transform 0.3s;
+  background: #0f172a;
+  &:hover {
+    transform: rotate(0) scale(1.03);
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  span {
+    position: absolute;
+    right: 0.6rem;
+    bottom: 0.6rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.75);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  @media (max-width: 768px) {
+    display: none;
+  }
+}
+.app-tr-org {
+  opacity: 0.9;
+}
+.app-tr-count {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  .app-tcard-deadline {
+    color: #fff;
+    opacity: 0.9;
+  }
+}
+.app-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+.app-fact {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  > i {
+    width: 2.4rem;
+    height: 2.4rem;
+    flex: none;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: rgba($primaryColor, 0.12);
+    color: $primaryColor;
+  }
+  span {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  small {
+    color: var(--text-soft);
+    font-size: 0.75rem;
+  }
+  strong {
+    color: var(--ink);
+    font-size: 0.95rem;
+  }
+}
+.app-tr-text {
+  font-size: 1.05rem;
+}
+.app-timeline {
+  position: relative;
+  margin: 1rem 0 2rem;
+  padding-left: 1.5rem;
+  border-left: 3px solid var(--border);
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: 1rem;
+    padding: 0.6rem 0;
+    &::before {
+      content: "";
+      position: absolute;
+      left: calc(-1.5rem - 8px);
+      top: 1rem;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: $primaryColor;
+      box-shadow: 0 0 0 4px var(--page-bg);
+    }
+  }
+}
+.app-tl-date {
+  font-weight: 800;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  small {
+    color: var(--text-soft);
+    font-weight: 500;
+  }
+}
+.app-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 1rem;
+}
+.app-cat-card {
+  padding: 1.25rem;
+  border-radius: var(--bulma-radius-large);
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  &:hover {
+    border-color: rgba($primaryColor, 0.5);
+  }
+  &.is-mine {
+    border: 2px solid #16a34a;
+    background: linear-gradient(180deg, rgba(22, 163, 74, 0.07), transparent 60%), var(--card-bg);
+  }
+  .app-spots {
+    margin: 0;
+  }
+}
+.app-cat-head {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  div {
+    display: flex;
+    flex-direction: column;
+  }
+  strong {
+    color: var(--ink);
+  }
+  small {
+    color: var(--text-soft);
+    font-size: 0.8rem;
+  }
+}
+.app-cat-icon {
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(135deg, $primaryColor, #be123c);
+}
+.app-elig-msg {
+  font-size: 0.85rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 10px;
+  background: rgba(234, 179, 8, 0.12);
+  color: var(--ink);
+}
+.app-reg-form .field {
+  margin-bottom: 0.6rem;
+}
+.app-cat-pills {
+  margin-bottom: 1.25rem !important;
+}
+
+// ---------- Тамирчин ----------
+.app-pcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.3rem;
+  padding: 1.5rem 1rem 1.1rem;
+  border-radius: var(--bulma-radius-large);
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  color: var(--text-soft);
+  transition: transform 0.2s, box-shadow 0.2s;
+  strong {
+    color: var(--ink);
+  }
+  small {
+    font-size: 0.78rem;
+  }
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+}
+.app-pcard-place {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.85rem;
+  font-weight: 900;
+  color: $primaryColor;
+}
+.app-pcard-rating {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+.app-pcard-bar {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--border);
+  overflow: hidden;
+  span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #16a34a, #84cc16);
+  }
+}
+.app-player-hero {
+  padding: 2.5rem 0;
+  color: #fff;
+  background:
+    radial-gradient(500px 300px at 85% 20%, rgba($primaryColor, 0.45), transparent 70%),
+    linear-gradient(150deg, #0f172a, #1e293b);
+  .app-back {
+    color: #fff;
+  }
+  h1 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 900;
+    line-height: 1.1;
+  }
+  p {
+    color: #cbd5e1;
+  }
+}
+.app-player-head {
+  display: flex;
+  gap: 1.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.app-spark {
+  width: 100%;
+  height: auto;
+  color: $primaryColor;
+  circle {
+    fill: var(--card-bg);
+    stroke: currentColor;
+    stroke-width: 2.5;
+  }
+  text {
+    fill: var(--ink);
+    font-weight: 800;
+    font-size: 15px;
+  }
+}
+.app-pp-events li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.6rem 0;
+  border-bottom: 1px dashed var(--border);
+  a {
+    display: flex;
+    flex-direction: column;
+    color: var(--ink);
+  }
+  small {
+    color: var(--text-soft);
+  }
+}
+.app-versus {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1rem 0 0.75rem;
+  > div {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  strong {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--ink);
+  }
+  > span {
+    font-weight: 900;
+    color: $primaryColor;
+  }
+}
+.app-prob {
+  height: 10px;
+  border-radius: 5px;
+  background: #334155;
+  overflow: hidden;
+  span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, $primaryColor, #ff9a6b);
+    transition: width 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+}
+
+// ---------- Тооцоолуур ----------
+.app-match-row {
+  display: grid;
+  grid-template-columns: 1fr 6rem auto auto;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  .buttons {
+    margin: 0;
+    flex-wrap: nowrap;
+  }
+  .buttons .button {
+    margin-bottom: 0;
+  }
+  @media (max-width: 560px) {
+    grid-template-columns: 1fr auto;
+  }
+}
+.app-result-big {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.75rem 1rem;
+  border-radius: var(--bulma-radius-large);
+  margin-bottom: 1rem;
+  color: #fff;
+  background: linear-gradient(135deg, #0f172a, #334155);
+  small {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.8;
+    font-weight: 700;
+  }
+  strong {
+    font-size: clamp(2.6rem, 6vw, 3.8rem);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+  }
+  span {
+    font-weight: 800;
+  }
+  &.is-up {
+    background: linear-gradient(135deg, #15803d, #0f172a);
+  }
+  &.is-down {
+    background: linear-gradient(135deg, #b91c1c, #0f172a);
+  }
+}
+.app-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 800;
+  span {
+    height: 8px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+  &.is-up {
+    color: #16a34a;
+    span {
+      background: #16a34a;
+    }
+  }
+  &.is-down {
+    color: #dc2626;
+    span {
+      background: #dc2626;
+    }
+  }
+}
+.app-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.app-check {
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  &:has(input:checked) {
+    border-color: $primaryColor;
+    background: rgba($primaryColor, 0.08);
+  }
+}
+.app-stack {
+  display: flex;
+  height: 14px;
+  border-radius: 7px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  gap: 2px;
+  span {
+    background: var(--c);
+    transition: flex 0.4s;
+  }
+}
+.app-breakdown {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  li {
+    display: grid;
+    grid-template-columns: 0.9rem 1fr auto;
+    gap: 0.6rem;
+    align-items: center;
+  }
+  i {
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 4px;
+    background: var(--c);
+  }
+  strong {
+    color: var(--ink);
+  }
+}
+
+// ---------- Дүрмийн карт ----------
+.app-guide-card {
+  --accent: #{$primaryColor};
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  border-radius: var(--bulma-radius-large);
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  color: var(--text-soft);
+  transition: transform 0.2s, box-shadow 0.2s;
+  strong {
+    color: var(--ink);
+    font-size: 1.1rem;
+  }
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    .app-guide-more i {
+      transform: translateX(4px);
+    }
+  }
+}
+.app-guide-icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 1.25rem;
+  background: var(--accent);
+}
+.app-guide-more {
+  margin-top: auto;
+  font-weight: 700;
+  color: var(--accent);
+  i {
+    transition: transform 0.2s;
+  }
+}
+.app-faq {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card-bg);
+  margin-bottom: 0.5rem;
+  summary {
+    cursor: pointer;
+    padding: 0.85rem 1rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  p {
+    padding: 0 1rem 1rem;
+    color: var(--text-soft);
+  }
+}
+// Өнгөт hero дээрх саарал шошгыг тунгалаг цагаан болгоно
+.app-tr-hero .tag.is-light:not(.is-warning):not(.is-success):not(.is-info):not(.is-danger) {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}

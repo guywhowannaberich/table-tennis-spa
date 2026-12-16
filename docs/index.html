@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="mn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Ping Pong MN — Монголын ширээний теннисний тэмцээний онлайн бүртгэл" />
+    <meta name="google" content="notranslate" />
+    <meta name="theme-color" content="#e8491d" />
+    <link rel="icon" href="./img/icon/logo.svg" type="image/svg+xml" />
+    <!-- Кирилл үсэг дэмждэг Montserrat фонт -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" />
+    <!-- Хадгалсан цайвар/харанхуй горимыг CSS-ээс өмнө тавьж, ачаалах үед анивчихаас сэргийлнэ (fn/theme.js) -->
+    <script>
+      try {
+        const theme = localStorage.getItem("pp_theme");
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="./css/main.css" />
+    <title>Ping Pong MN</title>
+  </head>
+  <body>
+    <!-- SPA: зөвхөн энэ нэг HTML ачаалагдана. Navbar, хуудсын агуулгыг JavaScript зурна. -->
+    <div id="navbar"></div>
+    <main>
+      <div id="app"></div>
+    </main>
+    <!-- Бүх хуудсанд харагдах доод хэсэг (2.13 components/footer.js) -->
+    <footer class="app-footer" id="footer"></footer>
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

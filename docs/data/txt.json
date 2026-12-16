@@ -1,0 +1,9 @@
+{
+  "overview": {
+    "title": { "mn": "Монгол даяарх ширээний теннис", "en": "Table tennis across Mongolia" },
+    "text": {
+      "mn": "Ширээний теннис нь Монголд хамгийн өргөн тархсан заалны спортын нэг. Сургууль, ажлын байр, клуб бүрт ширээ байдаг ч тэмцээний мэдээлэл нэг дор байдаггүй.\n\nPing Pong MN нь аймаг, хот бүрийн клуб, тэмцээнийг нэг газрын зураг дээр харуулж, тамирчин бүр онлайнаар бүртгүүлэх боломжийг олгоно. Будагдсан аймаг дээр дарж тухайн бүсийн клуб, тэмцээнийг харна уу.",
+      "en": "Table tennis is one of the most widespread indoor sports in Mongolia. Schools, workplaces and clubs all have tables, but tournament information is scattered.\n\nPing Pong MN shows the clubs and tournaments of every province on one map and lets every player register online. Click a coloured province to see its clubs and tournaments."
+    }
+  }
+}

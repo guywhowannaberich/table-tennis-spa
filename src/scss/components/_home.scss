@@ -1,0 +1,443 @@
+// ---------- Hero ----------
+.app-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(2.5rem, 6vw, 5rem) 0 2.5rem;
+  background:
+    radial-gradient(900px 500px at 85% 10%, rgba($primaryColor, 0.2), transparent 60%),
+    radial-gradient(700px 500px at 0% 100%, rgba($tableBlue, 0.15), transparent 60%),
+    var(--page-bg);
+  .app-stats {
+    margin-top: 3rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--bulma-radius-large);
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+}
+.app-hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+.app-hero-text {
+  h1 {
+    font-size: clamp(2.1rem, 5vw, 3.8rem);
+    font-weight: 900;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+    margin: 0.8rem 0 1rem;
+    background: linear-gradient(100deg, var(--ink) 55%, $primaryColor);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  p {
+    font-size: 1.1rem;
+    color: var(--text-soft);
+    max-width: 55ch;
+    margin-bottom: 1.75rem;
+  }
+  .app-kicker {
+    padding: 0.35rem 0.8rem;
+    background: rgba($primaryColor, 0.1);
+    border-radius: 999px;
+    i {
+      animation: app-blink 1.2s steps(2) infinite;
+    }
+  }
+}
+.app-btn-ghost {
+  background: transparent;
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  &:hover {
+    background: var(--ink);
+    color: var(--page-bg);
+  }
+}
+
+// CSS 3D ширээ, цохиур, үсрэх бөмбөг
+.app-hero-art {
+  height: clamp(260px, 34vw, 420px);
+  perspective: 900px;
+  display: grid;
+  place-items: center;
+}
+.app-table3d {
+  position: relative;
+  width: min(100%, 480px);
+  aspect-ratio: 1.8;
+  transform-style: preserve-3d;
+  transform: rotateX(58deg) rotateZ(-18deg);
+  animation: app-table-float 6s ease-in-out infinite;
+}
+@keyframes app-table-float {
+  50% {
+    transform: rotateX(56deg) rotateZ(-14deg) translateZ(10px);
+  }
+}
+.app-table-top {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #1e40af, #1e3a8a);
+  border: 5px solid #fff;
+  box-shadow: 0 40px 60px -20px rgba(15, 23, 42, 0.6), 0 12px 0 #172554;
+}
+.app-table-line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #fff;
+  transform: translateY(-50%);
+}
+.app-table-net {
+  position: absolute;
+  top: -6%;
+  bottom: -6%;
+  left: 50%;
+  width: 4px;
+  background: repeating-linear-gradient(0deg, #e2e8f0 0 4px, #94a3b8 4px 7px);
+  transform: translateX(-50%) rotateY(-90deg);
+  transform-origin: center;
+  box-shadow: 0 0 0 1px #fff;
+}
+.app-paddle {
+  position: absolute;
+  top: 42%;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fb7185, #be123c);
+  border: 4px solid #1f2937;
+  transform: translateZ(60px) rotateX(-70deg);
+  &::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 92%;
+    width: 18px;
+    height: 46px;
+    border-radius: 6px;
+    background: linear-gradient(90deg, #92400e, #b45309);
+    transform: translateX(-50%);
+  }
+  &.is-left {
+    left: -9%;
+    animation: app-swing-l 1.6s ease-in-out infinite;
+  }
+  &.is-right {
+    right: -9%;
+    background: radial-gradient(circle at 35% 35%, #374151, #0f172a);
+    animation: app-swing-r 1.6s ease-in-out infinite;
+  }
+}
+@keyframes app-swing-l {
+  0%, 100% { transform: translateZ(60px) rotateX(-70deg) rotateZ(10deg); }
+  50% { transform: translateZ(60px) rotateX(-70deg) rotateZ(-25deg); }
+}
+@keyframes app-swing-r {
+  0%, 100% { transform: translateZ(60px) rotateX(-70deg) rotateZ(25deg); }
+  50% { transform: translateZ(60px) rotateX(-70deg) rotateZ(-10deg); }
+}
+.app-ball {
+  position: absolute;
+  top: 48%;
+  left: 6%;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #ffd2bf 60%, #ff8a5c);
+  animation: app-rally 1.6s linear infinite, app-hop 0.8s cubic-bezier(0.3, 0, 0.7, 1) infinite;
+}
+.app-ball-shadow {
+  position: absolute;
+  top: 50%;
+  left: 6%;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.35);
+  filter: blur(2px);
+  animation: app-rally 1.6s linear infinite;
+}
+@keyframes app-rally {
+  0%, 100% { left: 6%; }
+  50% { left: 90%; }
+}
+@keyframes app-hop {
+  0%, 100% { transform: translateZ(80px); }
+  50% { transform: translateZ(8px); }
+}
+
+// ---------- Дараагийн тэмцээн ----------
+.app-band {
+  padding: 2rem 0;
+}
+.app-next {
+  --accent: #{$primaryColor};
+  background: linear-gradient(110deg, var(--accent), color-mix(in srgb, var(--accent) 40%, #0f172a));
+  color: #fff;
+  h2 {
+    font-size: clamp(1.3rem, 2.6vw, 1.9rem);
+    font-weight: 800;
+    a {
+      color: #fff;
+    }
+  }
+  .app-kicker {
+    color: rgba(255, 255, 255, 0.85);
+  }
+}
+.app-next-grid {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 2rem;
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+.app-next-meta {
+  opacity: 0.9;
+  margin-top: 0.3rem;
+}
+
+.app-band-dark {
+  background: linear-gradient(160deg, #0f172a, #1e293b);
+  color: #e2e8f0;
+  .app-display {
+    color: #fff;
+  }
+  .app-subtitle {
+    color: #94a3b8;
+  }
+}
+.app-band-soft {
+  background: var(--soft-bg);
+}
+
+// ---------- Подиум ----------
+.app-podium {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: end;
+  gap: 1rem;
+  text-align: center;
+}
+.app-podium-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  color: #fff;
+  strong {
+    color: #fff;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  small {
+    color: #94a3b8;
+    font-size: 0.78rem;
+  }
+  &:hover .app-avatar {
+    transform: translateY(-6px) scale(1.05);
+  }
+  .app-avatar {
+    transition: transform 0.25s;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.15);
+  }
+}
+.app-podium-step {
+  width: 100%;
+  margin-top: 0.6rem;
+  border-radius: 14px 14px 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: linear-gradient(180deg, #94a3b8, #475569);
+  b {
+    font-size: 2.4rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+  em {
+    font-style: normal;
+    font-weight: 700;
+    opacity: 0.9;
+  }
+  .is-1 & {
+    height: 170px;
+    background: linear-gradient(180deg, #facc15, #ca8a04);
+    color: #422006;
+  }
+  .is-2 & {
+    height: 130px;
+  }
+  .is-3 & {
+    height: 100px;
+    background: linear-gradient(180deg, #fb923c, #9a3412);
+  }
+}
+.app-rank-list {
+  display: grid;
+  gap: 0.4rem;
+}
+.app-rank-row {
+  display: grid;
+  grid-template-columns: 1.6rem auto 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 12px;
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.05);
+  transition: background 0.15s, transform 0.15s;
+  b {
+    color: #94a3b8;
+  }
+  span {
+    display: flex;
+    flex-direction: column;
+    font-weight: 600;
+  }
+  small {
+    color: #94a3b8;
+    font-weight: 400;
+    font-size: 0.75rem;
+  }
+  em {
+    font-style: normal;
+    font-weight: 800;
+    color: #ff8a5c;
+  }
+  &:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    transform: translateX(4px);
+  }
+}
+
+// ---------- Алхмууд ----------
+.app-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+  counter-reset: step;
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+.app-step {
+  position: relative;
+  padding: 2rem 1.5rem 1.5rem;
+  border-radius: var(--bulma-radius-large);
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  > i {
+    font-size: 2rem;
+    color: $primaryColor;
+    margin-bottom: 0.75rem;
+  }
+  strong {
+    display: block;
+    font-size: 1.15rem;
+    color: var(--ink);
+    margin-bottom: 0.35rem;
+  }
+  p {
+    color: var(--text-soft);
+  }
+}
+.app-step-n {
+  position: absolute;
+  top: -1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: $primaryColor;
+  color: #fff;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 5px var(--page-bg);
+}
+
+// ---------- Хэрэгслүүд ----------
+.app-tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+.app-tool {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.5rem;
+  border-radius: var(--bulma-radius-large);
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  color: var(--text-soft);
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  strong {
+    color: var(--ink);
+    font-size: 1.1rem;
+  }
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: $primaryColor;
+    color: var(--text-soft);
+    .app-tool-icon {
+      transform: rotate(-10deg) scale(1.1);
+    }
+  }
+}
+.app-tool-icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 1.3rem;
+  color: #fff;
+  background: linear-gradient(135deg, $primaryColor, #ff9a6b);
+  margin-bottom: 0.5rem;
+  transition: transform 0.25s;
+}
+
+// ---------- Нэгдэх ----------
+.app-join {
+  padding: clamp(3rem, 7vw, 5rem) 0;
+  text-align: center;
+  color: #fff;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.18) 0 8px, transparent 9px),
+    radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.18) 0 6px, transparent 7px),
+    linear-gradient(120deg, $primaryColor, #be123c);
+  h2 {
+    font-size: clamp(1.7rem, 4vw, 2.8rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+  p {
+    opacity: 0.9;
+    margin: 0.5rem 0 1.5rem;
+    font-size: 1.1rem;
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "generatedAt": "2026-12-16T19:21:56.112Z",
+  "sdk": "11.0.101",
+  "topics": [
+    {
+      "id": "delegate",
+      "title": "1. Функц заагч (Delegate)",
+      "short": "Функц заагч",
+      "icon": "fa-arrow-right-arrow-left",
+      "theory": "<p><b>Delegate</b> нь функцийн хаягийг хадгалдаг, төрөл нь шалгагддаг (type-safe) <i>функц заагч</i> юм. C/C++-ийн функц заагчаас ялгаатай нь delegate нь сигнатур (буцаах төрөл, параметрийн төрлүүд)-ыг хөрвүүлэлтийн үед шалгадаг. Delegate-ийг <code>delegate int Operation(int a, int b);</code> гэж зарлаад, ижил сигнатуртай дурын функцийг оноож болно. Delegate нь <code>System.MulticastDelegate</code> классаас удамшдаг тул нэг delegate-д олон функц бүртгэж (<code>+=</code>, <code>-=</code>) болно. .NET-д бэлэн <code>Func&lt;...&gt;</code>, <code>Action&lt;...&gt;</code>, <code>Predicate&lt;T&gt;</code> гэсэн generic delegate-ууд байдаг. <b>Event</b> нь delegate дээр суурилсан бөгөөд гаднаас зөвхөн захиалах/цуцлах боломж олгож, дуудах эрхийг класс дотор үлдээдэг.</p>",
+      "examples": [
+        {
+          "no": 1,
+          "file": "csharp/Examples/Ex01_SimpleDelegate.cs",
+          "title": "Энгийн delegate",
+          "explain": "<code>Operation</code> delegate төрлийг зарлаж, <code>Add</code>, <code>Multiply</code> функцийг ээлжлэн оноов. <code>op(6,3)</code> гэж дуудахад тухайн үед заагдсан функц ажиллана. <code>op.Invoke()</code> нь шууд дуудлагатай адил, <code>op.Method.Name</code> нь заагдсан функцийн нэрийг буцаана.",
+          "code": "namespace Lab6.Examples;\n\n// Delegate бол функц заагч: тодорхой сигнатуртай функцийг заадаг төрөл\npublic delegate int Operation(int a, int b);\n\npublic static class Ex01_SimpleDelegate\n{\n    static int Add(int a, int b) => a + b;\n    static int Multiply(int a, int b) => a * b;\n\n    public static void Run()\n    {\n        Operation op = Add;              // функцийн хаягийг хадгална\n        Console.WriteLine($\"Add(6, 3)      = {op(6, 3)}\");\n\n        op = Multiply;                   // өөр функц руу заалгана\n        Console.WriteLine($\"Multiply(6, 3) = {op(6, 3)}\");\n\n        op = new Operation(Add);         // хуучин бичиглэл\n        Console.WriteLine($\"Invoke(10, 5)  = {op.Invoke(10, 5)}\");\n        Console.WriteLine($\"Method name    = {op.Method.Name}\");\n    }\n}\n",
+          "output": "Add(6, 3)      = 9\nMultiply(6, 3) = 18\nInvoke(10, 5)  = 15\nMethod name    = Add"
+        },
+        {
+          "no": 2,
+          "file": "csharp/Examples/Ex02_Callback.cs",
+          "title": "Delegate-ийг параметрээр дамжуулах (callback)",
+          "explain": "<code>Map</code> функц нь массив болон <code>Transformer</code> delegate авч, элемент бүрт дамжуулсан функцийг хэрэглэнэ. Ингэснээр нэг <code>Map</code> функц ямар ч хувиргалт хийх боломжтой болсон — энэ нь callback буюу «функцийг өгөгдөл шиг дамжуулах» зарчим.",
+          "code": "namespace Lab6.Examples;\n\npublic delegate int Transformer(int x);\n\npublic static class Ex02_Callback\n{\n    // Функцийг параметр болгон авч массивын элемент бүрт хэрэглэнэ\n    static int[] Map(int[] values, Transformer f)\n    {\n        var result = new int[values.Length];\n        for (int i = 0; i < values.Length; i++)\n            result[i] = f(values[i]);\n        return result;\n    }\n\n    static int Square(int x) => x * x;\n    static int Negate(int x) => -x;\n\n    public static void Run()\n    {\n        int[] data = { 1, 2, 3, 4, 5 };\n        Console.WriteLine(\"Анхны массив : \" + string.Join(\", \", data));\n        Console.WriteLine(\"Square       : \" + string.Join(\", \", Map(data, Square)));\n        Console.WriteLine(\"Negate       : \" + string.Join(\", \", Map(data, Negate)));\n    }\n}\n",
+          "output": "Анхны массив : 1, 2, 3, 4, 5\nSquare       : 1, 4, 9, 16, 25\nNegate       : -1, -2, -3, -4, -5"
+        },
+        {
+          "no": 3,
+          "file": "csharp/Examples/Ex03_Multicast.cs",
+          "title": "Multicast delegate",
+          "explain": "<code>+=</code> оператороор <code>Notify</code> delegate-д гурван функц бүртгэж, нэг дуудлагаар бүгдийг нь бүртгэсэн дарааллаар ажиллуулав. <code>-=</code> нь функцийг жагсаалтаас хасна. <code>GetInvocationList()</code> нь бүртгэлтэй функцуудын жагсаалтыг өгнө.",
+          "code": "namespace Lab6.Examples;\n\npublic delegate void Notify(string message);\n\npublic static class Ex03_Multicast\n{\n    static void ToConsole(string m) => Console.WriteLine($\"[Console] {m}\");\n    static void ToLog(string m) => Console.WriteLine($\"[Log]     {m}\");\n    static void ToMail(string m) => Console.WriteLine($\"[Mail]    {m}\");\n\n    public static void Run()\n    {\n        Notify n = ToConsole;\n        n += ToLog;                      // жагсаалтад нэмнэ\n        n += ToMail;\n        Console.WriteLine($\"Бүртгэлтэй функцийн тоо: {n!.GetInvocationList().Length}\");\n        n(\"Захиалга бүртгэгдлээ\");      // гурвууланг дарааллаар нь дуудна\n\n        n -= ToLog;                     // жагсаалтаас хасна\n        Console.WriteLine($\"ToLog хассаны дараа: {n!.GetInvocationList().Length}\");\n        n(\"Төлбөр хийгдлээ\");\n    }\n}\n",
+          "output": "Бүртгэлтэй функцийн тоо: 3\n[Console] Захиалга бүртгэгдлээ\n[Log]     Захиалга бүртгэгдлээ\n[Mail]    Захиалга бүртгэгдлээ\nToLog хассаны дараа: 2\n[Console] Төлбөр хийгдлээ\n[Mail]    Төлбөр хийгдлээ"
+        },
+        {
+          "no": 4,
+          "file": "csharp/Examples/Ex04_Lambda.cs",
+          "title": "Anonymous method, lambda, Func/Action/Predicate",
+          "explain": "<code>delegate(...) { }</code> бичиглэлээр нэргүй функц, <code>(a, b) =&gt; ...</code> бичиглэлээр lambda илэрхийлэл үүсгэв. <code>Func</code> утга буцаадаг, <code>Action</code> утга буцаахгүй, <code>Predicate</code> <code>bool</code> буцаадаг. Lambda нь гадаад <code>counter</code> хувьсагчийг барьж аваад (closure) өөрчилж чадаж байгааг харуулав. <code>FindAll</code> нь Predicate хүлээн авдаг.",
+          "code": "namespace Lab6.Examples;\n\npublic static class Ex04_Lambda\n{\n    public static void Run()\n    {\n        // Anonymous method\n        Operation sub = delegate (int a, int b) { return a - b; };\n        Console.WriteLine($\"Anonymous sub(9, 4) = {sub(9, 4)}\");\n\n        // Lambda илэрхийлэл\n        Operation pow = (a, b) => (int)Math.Pow(a, b);\n        Console.WriteLine($\"Lambda pow(2, 10)   = {pow(2, 10)}\");\n\n        // Бэлэн generic delegate-ууд\n        Func<double, double, double> avg = (x, y) => (x + y) / 2;\n        Action<string> greet = name => Console.WriteLine($\"Сайн уу, {name}!\");\n        Predicate<int> isEven = n => n % 2 == 0;\n\n        Console.WriteLine($\"Func avg(7, 8)      = {avg(7, 8)}\");\n        greet(\"Оюутан\");\n        Console.WriteLine($\"Predicate isEven(7) = {isEven(7)}\");\n\n        // Lambda нь гадаад хувьсагчийг барьж авдаг (closure)\n        int counter = 0;\n        Action inc = () => counter++;\n        inc(); inc(); inc();\n        Console.WriteLine($\"Closure counter     = {counter}\");\n\n        var nums = new List<int> { 5, 12, 8, 3, 20 };\n        Console.WriteLine(\"10-аас их        : \" + string.Join(\", \", nums.FindAll(x => x > 10)));\n    }\n}\n",
+          "output": "Anonymous sub(9, 4) = 5\nLambda pow(2, 10)   = 1024\nFunc avg(7, 8)      = 7.5\nСайн уу, Оюутан!\nPredicate isEven(7) = False\nClosure counter     = 3\n10-аас их        : 12, 20"
+        },
+        {
+          "no": 5,
+          "file": "csharp/Examples/Ex05_Event.cs",
+          "title": "Event",
+          "explain": "<code>Thermometer</code> класс <code>TooHot</code> event-тэй. Гаднаас хоёр lambda захиалсан бөгөөд температур 30-аас дээш болоход <code>TooHot?.Invoke(t)</code> бүх захиалагчийг дуудна. <code>?.</code> нь захиалагч байхгүй үед <code>NullReferenceException</code>-ээс сэргийлнэ.",
+          "code": "namespace Lab6.Examples;\n\npublic class Thermometer\n{\n    // event нь delegate дээр суурилсан, гаднаас зөвхөн += / -= хийх боломжтой\n    public event Action<int>? TooHot;\n\n    public void SetTemperature(int t)\n    {\n        Console.WriteLine($\"Температур: {t}°C\");\n        if (t > 30) TooHot?.Invoke(t);   // захиалагч байвал мэдэгдэнэ\n    }\n}\n\npublic static class Ex05_Event\n{\n    public static void Run()\n    {\n        var th = new Thermometer();\n        th.TooHot += t => Console.WriteLine($\"  -> Анхааруулга: {t}°C хэт халуун!\");\n        th.TooHot += t => Console.WriteLine(\"  -> Сэнс асаалаа.\");\n\n        th.SetTemperature(25);\n        th.SetTemperature(35);\n    }\n}\n",
+          "output": "Температур: 25°C\nТемператур: 35°C\n  -> Анхааруулга: 35°C хэт халуун!\n  -> Сэнс асаалаа."
+        }
+      ]
+    },
+    {
+      "id": "exception",
+      "title": "2. Программын алдаа (Exception)",
+      "short": "Программын алдаа",
+      "icon": "fa-bug",
+      "theory": "<p>Программын алдаа гурван төрөл байна: <b>синтаксийн</b> (хөрвүүлэгч илрүүлнэ), <b>логикийн</b> (програм ажиллах боловч буруу үр дүн гаргана), <b>ажиллах үеийн</b> (runtime) алдаа. C# нь ажиллах үеийн алдааг <b>exception</b> объектоор илэрхийлдэг — бүгд <code>System.Exception</code>-ээс удамшина. <code>try</code> блок дотор алдаа гарч болзошгүй кодыг бичиж, <code>catch</code> блокоор барьж авна. Олон <code>catch</code> байвал тусгай төрлөөс ерөнхий рүү дараалуулна. <code>finally</code> блок алдаа гарсан эсэхээс үл хамааран үргэлж ажилладаг тул нөөц чөлөөлөхөд хэрэглэнэ. <code>throw</code> түлхүүр үгээр exception шидэж, <code>Exception</code>-ээс удамшуулж өөрийн exception класс үүсгэж болно. <code>checked</code> нь бүхэл тооны хэтрэлтийг илрүүлж <code>OverflowException</code> шиднэ, <code>when</code> нь exception filter.</p>",
+      "examples": [
+        {
+          "no": 6,
+          "file": "csharp/Examples/Ex06_TryCatch.cs",
+          "title": "try-catch",
+          "explain": "<code>int.Parse</code> болон хуваах үйлдлийг <code>try</code> дотор хийв. \"0\"-д хуваахад <code>DivideByZeroException</code>, \"abc\"-г тоо болгоход <code>FormatException</code> гарсан ч <code>catch</code> барьж аваад програм зогсолгүй үргэлжилсэн. <code>ex.GetType().Name</code> алдааны төрлийг, <code>ex.Message</code> тайлбарыг өгнө.",
+          "code": "namespace Lab6.Examples;\n\npublic static class Ex06_TryCatch\n{\n    static void Divide(string sa, string sb)\n    {\n        try\n        {\n            int a = int.Parse(sa);\n            int b = int.Parse(sb);\n            Console.WriteLine($\"{a} / {b} = {a / b}\");\n        }\n        catch (Exception ex)\n        {\n            Console.WriteLine($\"Алдаа ({ex.GetType().Name}): {ex.Message}\");\n        }\n    }\n\n    public static void Run()\n    {\n        Divide(\"20\", \"4\");   // хэвийн\n        Divide(\"20\", \"0\");   // DivideByZeroException\n        Divide(\"abc\", \"2\");  // FormatException\n        Console.WriteLine(\"Програм зогсолгүй үргэлжилсээр байна.\");\n    }\n}\n",
+          "output": "20 / 4 = 5\nАлдаа (DivideByZeroException): Attempted to divide by zero.\nАлдаа (FormatException): The input string 'abc' was not in a correct format.\nПрограм зогсолгүй үргэлжилсээр байна."
+        },
+        {
+          "no": 7,
+          "file": "csharp/Examples/Ex07_MultiCatchFinally.cs",
+          "title": "Олон catch ба finally",
+          "explain": "Алдааны төрөл бүрт тусдаа <code>catch</code> бичсэн: массивын хязгаараас гарвал <code>IndexOutOfRangeException</code>, null массив бол <code>NullReferenceException</code>. Ерөнхий <code>catch (Exception)</code> хамгийн сүүлд байна. Үр дүнгээс <code>finally</code> блок гурван тохиолдолд бүгдэд нь ажилласныг харж болно.",
+          "code": "namespace Lab6.Examples;\n\npublic static class Ex07_MultiCatchFinally\n{\n    static void GetItem(int[] arr, int index)\n    {\n        try\n        {\n            Console.WriteLine($\"arr[{index}] = {arr[index]}\");\n        }\n        catch (IndexOutOfRangeException)\n        {\n            Console.WriteLine($\"Индекс {index} массивын хязгаараас гарлаа.\");\n        }\n        catch (NullReferenceException)\n        {\n            Console.WriteLine(\"Массив null байна.\");\n        }\n        catch (Exception ex)        // ерөнхий catch хамгийн сүүлд байна\n        {\n            Console.WriteLine(\"Бусад алдаа: \" + ex.Message);\n        }\n        finally\n        {\n            Console.WriteLine(\"  finally: алдаа гарсан эсэхээс үл хамааран ажиллалаа.\");\n        }\n    }\n\n    public static void Run()\n    {\n        int[] arr = { 10, 20, 30 };\n        GetItem(arr, 1);\n        GetItem(arr, 5);\n        GetItem(null!, 0);\n    }\n}\n",
+          "output": "arr[1] = 20\n  finally: алдаа гарсан эсэхээс үл хамааран ажиллалаа.\nИндекс 5 массивын хязгаараас гарлаа.\n  finally: алдаа гарсан эсэхээс үл хамааран ажиллалаа.\nМассив null байна.\n  finally: алдаа гарсан эсэхээс үл хамааран ажиллалаа."
+        },
+        {
+          "no": 8,
+          "file": "csharp/Examples/Ex08_CustomException.cs",
+          "title": "throw ба өөрийн Exception",
+          "explain": "<code>InsufficientFundsException</code> классыг <code>Exception</code>-ээс удамшуулж, нэмэлт <code>Shortage</code> property-тэй болгов. <code>Withdraw</code> функц буруу дүнд <code>ArgumentOutOfRangeException</code>, үлдэгдэл хүрэлцэхгүй үед өөрийн exception-ийг <code>throw</code> хийнэ. Дуудагч тал төрөл бүрийг тусад нь барьж авав.",
+          "code": "namespace Lab6.Examples;\n\n// Өөрийн exception класс: Exception-ээс удамшина\npublic class InsufficientFundsException : Exception\n{\n    public decimal Shortage { get; }\n    public InsufficientFundsException(decimal shortage)\n        : base($\"Үлдэгдэл хүрэлцэхгүй. Дутуу: {shortage}₮\")\n    {\n        Shortage = shortage;\n    }\n}\n\npublic class Account\n{\n    public decimal Balance { get; private set; }\n    public Account(decimal balance) => Balance = balance;\n\n    public void Withdraw(decimal amount)\n    {\n        if (amount <= 0)\n            throw new ArgumentOutOfRangeException(nameof(amount), \"Дүн эерэг байх ёстой.\");\n        if (amount > Balance)\n            throw new InsufficientFundsException(amount - Balance);\n        Balance -= amount;\n        Console.WriteLine($\"{amount}₮ авлаа. Үлдэгдэл: {Balance}₮\");\n    }\n}\n\npublic static class Ex08_CustomException\n{\n    public static void Run()\n    {\n        var acc = new Account(50000);\n        foreach (var amount in new decimal[] { 20000, 45000, -100 })\n        {\n            try { acc.Withdraw(amount); }\n            catch (InsufficientFundsException ex)\n            {\n                Console.WriteLine($\"InsufficientFunds: {ex.Message} (Shortage={ex.Shortage})\");\n            }\n            catch (ArgumentOutOfRangeException ex)\n            {\n                Console.WriteLine($\"ArgumentOutOfRange: {ex.Message}\");\n            }\n        }\n    }\n}\n",
+          "output": "20000₮ авлаа. Үлдэгдэл: 30000₮\nInsufficientFunds: Үлдэгдэл хүрэлцэхгүй. Дутуу: 15000₮ (Shortage=15000)\nArgumentOutOfRange: Дүн эерэг байх ёстой. (Parameter 'amount')"
+        },
+        {
+          "no": 9,
+          "file": "csharp/Examples/Ex09_CheckedFilter.cs",
+          "title": "checked ба exception filter",
+          "explain": "<code>unchecked</code> үед <code>int.MaxValue + 1</code> нь сөрөг тоо болж «эргэж» байхад <code>checked</code> үед <code>OverflowException</code> шидэгдэв. <code>catch ... when (e.Code == 404)</code> нь зөвхөн нөхцөл үнэн үед барьдаг; 500 кодтой алдааг дотоод catch алгасаж, гадна талын catch барьсан.",
+          "code": "namespace Lab6.Examples;\n\npublic static class Ex09_CheckedFilter\n{\n    public static void Run()\n    {\n        int max = int.MaxValue;\n\n        int wrapped = unchecked(max + 1);        // хэтрэлтийг шалгахгүй\n        Console.WriteLine($\"unchecked: {max} + 1 = {wrapped}\");\n\n        try\n        {\n            int result = checked(max + 1);       // хэтрэлт гарвал алдаа шиднэ\n            Console.WriteLine(result);\n        }\n        catch (OverflowException ex)\n        {\n            Console.WriteLine($\"checked:   OverflowException - {ex.Message}\");\n        }\n\n        // Exception filter (when) ба дахин шидэх (rethrow)\n        foreach (var code in new[] { 404, 500 })\n        {\n            try\n            {\n                try\n                {\n                    throw new HttpLikeException(code);\n                }\n                catch (HttpLikeException e) when (e.Code == 404)\n                {\n                    Console.WriteLine($\"when filter: {e.Code} хуудас олдсонгүй - энд шийдэв\");\n                }\n            }\n            catch (HttpLikeException e)\n            {\n                Console.WriteLine($\"Гадна талын catch: {e.Code} серверийн алдаа\");\n            }\n        }\n    }\n}\n\npublic class HttpLikeException(int code) : Exception($\"HTTP {code}\")\n{\n    public int Code { get; } = code;\n}\n",
+          "output": "unchecked: 2147483647 + 1 = -2147483648\nchecked:   OverflowException - Arithmetic operation resulted in an overflow.\nwhen filter: 404 хуудас олдсонгүй - энд шийдэв\nГадна талын catch: 500 серверийн алдаа"
+        }
+      ]
+    },
+    {
+      "id": "indexer",
+      "title": "3. Индекс (Indexer)",
+      "short": "Индекс",
+      "icon": "fa-list-ol",
+      "theory": "<p><b>Индексатор</b> нь объектод массив шиг <code>obj[i]</code> бичиглэлээр хандах боломж олгодог тусгай гишүүн юм. <code>public T this[int index] { get { } set { } }</code> хэлбэрээр зарлана. Property-тэй адил <code>get</code>/<code>set</code> хандагчтай, харин нэр нь үргэлж <code>this</code> байна. Индексийн төрөл нь заавал <code>int</code> байх албагүй — <code>string</code> ба бусад төрөл, мөн олон хэмжээст (<code>this[int r, int c]</code>) байж болно, overload хийж болно. Индексатор нь доторх өгөгдлийг нууж (encapsulation), хандалтын үед шалгалт хийх боломж олгодог.</p>",
+      "examples": [
+        {
+          "no": 10,
+          "file": "csharp/Examples/Ex10_Indexer.cs",
+          "title": "Энгийн индексатор",
+          "explain": "<code>WeekTemperatures</code> класс доторх хувийн <code>temps</code> массивт <code>w[i]</code> бичиглэлээр хандана. <code>get</code>/<code>set</code> хоёулаа индексийн хязгаарыг шалгаж, буруу үед <code>IndexOutOfRangeException</code> шиднэ — <code>w[9]</code> гэхэд алдааг барьсан.",
+          "code": "namespace Lab6.Examples;\n\n// Индексатор: объектод массив шиг [ ] ашиглан хандах боломж олгоно\npublic class WeekTemperatures\n{\n    private readonly int[] temps = new int[7];\n\n    public int this[int day]\n    {\n        get\n        {\n            if (day < 0 || day >= temps.Length)\n                throw new IndexOutOfRangeException($\"Өдөр {day} буруу (0-6).\");\n            return temps[day];\n        }\n        set\n        {\n            if (day < 0 || day >= temps.Length)\n                throw new IndexOutOfRangeException($\"Өдөр {day} буруу (0-6).\");\n            temps[day] = value;\n        }\n    }\n\n    public int Length => temps.Length;\n}\n\npublic static class Ex10_Indexer\n{\n    public static void Run()\n    {\n        var w = new WeekTemperatures();\n        int[] values = { -12, -8, -15, -5, -3, -10, -7 };\n        for (int i = 0; i < w.Length; i++) w[i] = values[i];   // set\n\n        for (int i = 0; i < w.Length; i++)\n            Console.WriteLine($\"Өдөр {i}: {w[i]}°C\");          // get\n\n        try { w[9] = 0; }\n        catch (IndexOutOfRangeException ex) { Console.WriteLine(\"Алдаа: \" + ex.Message); }\n    }\n}\n",
+          "output": "Өдөр 0: -12°C\nӨдөр 1: -8°C\nӨдөр 2: -15°C\nӨдөр 3: -5°C\nӨдөр 4: -3°C\nӨдөр 5: -10°C\nӨдөр 6: -7°C\nАлдаа: Өдөр 9 буруу (0-6)."
+        },
+        {
+          "no": 11,
+          "file": "csharp/Examples/Ex11_Indexer2.cs",
+          "title": "string ба 2 хэмжээст индексатор",
+          "explain": "<code>Gradebook</code> нь <code>string</code> индекстэй — оюутны нэрээр оноо авна, байхгүй нэрд -1 буцаана. <code>Matrix</code> нь <code>this[int r, int c]</code> хоёр хэмжээст индексатортой бөгөөд <code>m[i, j]</code> бичиглэлээр үржвэрийн хүснэгт бөглөж хэвлэв.",
+          "code": "namespace Lab6.Examples;\n\npublic class Gradebook\n{\n    private readonly Dictionary<string, int> scores = new();\n\n    // string төрлийн индекс\n    public int this[string name]\n    {\n        get => scores.TryGetValue(name, out var s) ? s : -1;\n        set => scores[name] = value;\n    }\n}\n\npublic class Matrix\n{\n    private readonly double[,] data;\n    public Matrix(int rows, int cols) => data = new double[rows, cols];\n    public int Rows => data.GetLength(0);\n    public int Cols => data.GetLength(1);\n\n    // 2 хэмжээст индексатор\n    public double this[int r, int c]\n    {\n        get => data[r, c];\n        set => data[r, c] = value;\n    }\n}\n\npublic static class Ex11_Indexer2\n{\n    public static void Run()\n    {\n        var g = new Gradebook();\n        g[\"Бат\"] = 92;\n        g[\"Сараа\"] = 85;\n        Console.WriteLine($\"Бат: {g[\"Бат\"]}, Сараа: {g[\"Сараа\"]}, Дорж: {g[\"Дорж\"]} (байхгүй)\");\n\n        var m = new Matrix(3, 3);\n        for (int i = 0; i < m.Rows; i++)\n            for (int j = 0; j < m.Cols; j++)\n                m[i, j] = (i + 1) * (j + 1);\n\n        Console.WriteLine(\"Үржвэрийн матриц:\");\n        for (int i = 0; i < m.Rows; i++)\n        {\n            for (int j = 0; j < m.Cols; j++) Console.Write($\"{m[i, j],4}\");\n            Console.WriteLine();\n        }\n    }\n}\n",
+          "output": "Бат: 92, Сараа: 85, Дорж: -1 (байхгүй)\nҮржвэрийн матриц:\n   1   2   3\n   2   4   6\n   3   6   9"
+        }
+      ]
+    },
+    {
+      "id": "param",
+      "title": "4. Parameter тохируулах",
+      "short": "Parameter",
+      "icon": "fa-sliders",
+      "theory": "<p>C#-д параметрийг дараах байдлаар дамжуулна: <b>утгаар</b> (анхдагч) — хувьсагчийн хуулбар дамжих тул функц доторх өөрчлөлт гадна нөлөөлөхгүй; <b><code>ref</code></b> — хувьсагчийн хаяг дамжина, эх утга өөрчлөгдөнө, дуудахаас өмнө утга оноосон байх ёстой; <b><code>out</code></b> — функц заавал утга оноож буцаана, олон утга буцаахад тохиромжтой (жишээ нь <code>TryParse</code>); <b><code>in</code></b> — reference-ээр дамжих боловч зөвхөн уншина. <b><code>params</code></b> нь хувьсах тооны аргументыг массив болгон хүлээн авна (зөвхөн сүүлийн параметр). <b>Optional</b> параметр нь анхдагч утгатай тул орхиж болно; <b>named</b> аргументаар <code>name: value</code> хэлбэрээр дарааллаас үл хамааран дамжуулна.</p>",
+      "examples": [
+        {
+          "no": 12,
+          "file": "csharp/Examples/Ex12_RefOut.cs",
+          "title": "Утга, ref, out, in параметр",
+          "explain": "<code>ByValue</code> дотор <code>x</code>-г өөрчилсөн ч <code>n</code> 5 хэвээр, <code>ByRef</code> дараа 50 болов. <code>Swap</code> нь <code>ref</code> ашиглан хоёр хувьсагчийг солив. <code>MinMax</code> нь <code>out</code>-аар хоёр утга буцаав. <code>int.TryParse</code> нь <code>out</code>-ын бэлэн жишээ, <code>out _</code> нь утгыг хаях (discard). <code>in</code> параметр зөвхөн уншигдана.",
+          "code": "namespace Lab6.Examples;\n\npublic static class Ex12_RefOut\n{\n    static void ByValue(int x) { x = x * 10; }          // хуулбар өөрчлөгдөнө\n    static void ByRef(ref int x) { x = x * 10; }        // эх хувьсагч өөрчлөгдөнө\n    static void Swap(ref int a, ref int b) { (a, b) = (b, a); }\n\n    // out: функц утгыг заавал оноож буцаана\n    static void MinMax(int[] arr, out int min, out int max)\n    {\n        min = arr.Min();\n        max = arr.Max();\n    }\n\n    // in: зөвхөн унших зориулалттай reference\n    static double Length(in (double X, double Y) p) => Math.Sqrt(p.X * p.X + p.Y * p.Y);\n\n    public static void Run()\n    {\n        int n = 5;\n        ByValue(n);\n        Console.WriteLine($\"ByValue дараа n = {n}\");\n        ByRef(ref n);\n        Console.WriteLine($\"ByRef дараа   n = {n}\");\n\n        int a = 1, b = 2;\n        Swap(ref a, ref b);\n        Console.WriteLine($\"Swap дараа a = {a}, b = {b}\");\n\n        MinMax(new[] { 7, 2, 9, 4 }, out int mn, out int mx);\n        Console.WriteLine($\"MinMax: min = {mn}, max = {mx}\");\n\n        if (int.TryParse(\"123\", out int parsed))\n            Console.WriteLine($\"TryParse амжилттай: {parsed}\");\n        if (!int.TryParse(\"12a\", out _))\n            Console.WriteLine(\"TryParse(\\\"12a\\\") амжилтгүй\");\n\n        Console.WriteLine($\"in параметр: |(3,4)| = {Length((3, 4))}\");\n    }\n}\n",
+          "output": "ByValue дараа n = 5\nByRef дараа   n = 50\nSwap дараа a = 2, b = 1\nMinMax: min = 2, max = 9\nTryParse амжилттай: 123\nTryParse(\"12a\") амжилтгүй\nin параметр: |(3,4)| = 5"
+        },
+        {
+          "no": 13,
+          "file": "csharp/Examples/Ex13_Params.cs",
+          "title": "params параметр",
+          "explain": "<code>Sum(params int[] numbers)</code> нь 0, 1, 5 ширхэг аргумент эсвэл бэлэн массив хүлээн авч чадаж байна. <code>params object[]</code> нь өөр өөр төрлийн утгуудыг нэг дор авав.",
+          "code": "namespace Lab6.Examples;\n\npublic static class Ex13_Params\n{\n    // params: хувьсах тооны аргумент хүлээн авна\n    static int Sum(params int[] numbers)\n    {\n        int total = 0;\n        foreach (var x in numbers) total += x;\n        return total;\n    }\n\n    static void Print(string title, params object[] items)\n    {\n        Console.WriteLine($\"{title}: {string.Join(\" | \", items)} (нийт {items.Length})\");\n    }\n\n    public static void Run()\n    {\n        Console.WriteLine($\"Sum()              = {Sum()}\");\n        Console.WriteLine($\"Sum(5)             = {Sum(5)}\");\n        Console.WriteLine($\"Sum(1, 2, 3, 4, 5) = {Sum(1, 2, 3, 4, 5)}\");\n        Console.WriteLine($\"Sum(new[]{{10,20}})  = {Sum(new[] { 10, 20 })}\");\n        Print(\"Холимог\", 1, \"текст\", 3.14, true, 'A');\n    }\n}\n",
+          "output": "Sum()              = 0\nSum(5)             = 5\nSum(1, 2, 3, 4, 5) = 15\nSum(new[]{10,20})  = 30\nХолимог: 1 | текст | 3.14 | True | A (нийт 5)"
+        },
+        {
+          "no": 14,
+          "file": "csharp/Examples/Ex14_OptionalNamed.cs",
+          "title": "Optional ба named параметр",
+          "explain": "<code>Order</code> функцийн <code>quantity</code>, <code>delivery</code>, <code>note</code> нь анхдагч утгатай. Зөвхөн <code>product</code> дамжуулахад бусад нь анхдагч утгаа авав. <code>delivery: true</code> гэж нэрлэн дамжуулснаар <code>quantity</code>-г алгасаж, сүүлийн дуудлагад аргументуудын дарааллыг сольсон ч зөв ажиллав.",
+          "code": "namespace Lab6.Examples;\n\npublic static class Ex14_OptionalNamed\n{\n    // Optional параметр: анхдагч утгатай, заавал дамжуулах шаардлагагүй\n    static void Order(string product, int quantity = 1, bool delivery = false, string note = \"-\")\n    {\n        Console.WriteLine($\"Бараа: {product,-8} Тоо: {quantity,-3}Хүргэлт: {(delivery ? \"тийм\" : \"үгүй\"),-4}  Тэмдэглэл: {note}\");\n    }\n\n    public static void Run()\n    {\n        Order(\"Ном\");                                   // зөвхөн заавал параметр\n        Order(\"Дэвтэр\", 5);                             // эхний optional\n        Order(\"Үзэг\", 10, true, \"Яаралтай\");            // бүгдийг\n        Order(\"Цүнх\", delivery: true);                  // named: quantity-г алгасав\n        Order(note: \"Бэлэг\", product: \"Тоглоом\", quantity: 2); // дараалал хамаагүй\n    }\n}\n",
+          "output": "Бараа: Ном      Тоо: 1  Хүргэлт: үгүй  Тэмдэглэл: -\nБараа: Дэвтэр   Тоо: 5  Хүргэлт: үгүй  Тэмдэглэл: -\nБараа: Үзэг     Тоо: 10 Хүргэлт: тийм  Тэмдэглэл: Яаралтай\nБараа: Цүнх     Тоо: 1  Хүргэлт: тийм  Тэмдэглэл: -\nБараа: Тоглоом  Тоо: 2  Хүргэлт: үгүй  Тэмдэглэл: Бэлэг"
+        }
+      ]
+    }
+  ]
+}

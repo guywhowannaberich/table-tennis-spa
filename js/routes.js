@@ -1,4 +1,5 @@
 import { getAllPlayers, getSquad } from './storage/storage.js';
+import { csharpRoutes } from './pages/csharpPages.js';
 
 export const routes = {
   '#/': {
@@ -30,6 +31,10 @@ export const routes = {
                   <span class="icon"><i class="fas fa-user-plus"></i></span>
                   <span>Тамирчин нэмэх</span>
                 </a>
+                <a href="#/csharp" class="button is-link is-medium">
+                  <span class="icon"><i class="fas fa-code"></i></span>
+                  <span>C# Лаб 6</span>
+                </a>
               </div>
             </div>
           </div>
@@ -55,6 +60,12 @@ export const routes = {
                   <h3 class="title is-5"><i class="fas fa-user-edit has-text-warning"></i> Тамирчин бүртгэх (2.12)</h3>
                   <p>Клубт шинээр элссэн тамирчны мэдээллийг баталгаажуулалттай (Validation) формоор бүртгэнэ.</p>
                 </div>
+              </div>
+              <div class="column">
+                <a href="#/csharp" class="box" style="display:block;height:100%">
+                  <h3 class="title is-5"><i class="fas fa-code has-text-link"></i> C# Лаб 6</h3>
+                  <p class="has-text-dark">Функц заагч, программын алдаа, индекс, parameter — 14 жишээний код, үр дүн, тайлбар.</p>
+                </a>
               </div>
             </div>
           </div>
@@ -440,6 +451,8 @@ export const routes = {
       </section>
     `
   },
+
+  ...csharpRoutes,
 
   '404': {
     title: 'Хуудас олдсонгүй',

@@ -1,4 +1,6 @@
 import { routes, renderPlayerRows } from './routes.js';
+import { renderCsSearch } from './pages/csharpPages.js';
+import { toggleDone, getDoneList, getAllExamples } from './services/csharpService.js';
 import { renderLayout } from './layout/pageLayout.js';
 import {
   getAllPlayers,
@@ -23,6 +25,8 @@ export function router() {
   document.querySelectorAll('.navbar-menu .navbar-item').forEach(item => {
     item.classList.toggle('is-active', item.getAttribute('href') === path);
   });
+
+  initCsharpPage(params);
 
   // Burger цэс
   const burger = document.querySelector('.navbar-burger');
@@ -156,6 +160,56 @@ export function router() {
     };
     calcBtn.addEventListener('click', calculateRating);
     calculateRating();
+  }
+}
+
+// C# Лаб 6 хуудсуудын үйлдэл: кодын өнгө, хуулах, туршсан тэмдэглэгээ, хайлт
+function initCsharpPage(params) {
+  if (window.hljs) {
+    document.querySelectorAll('pre.cs-code code').forEach(el => window.hljs.highlightElement(el));
+  }
+
+  const exNo = params.get('ex');
+  if (exNo) {
+    document.getElementById('ex' + exNo)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else {
+    window.scrollTo(0, 0);
+  }
+
+  document.querySelectorAll('.cs-copy-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const label = btn.querySelector('span:last-child');
+      const text = document.getElementById('code' + btn.dataset.no).textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        label.textContent = 'Хуулагдлаа ✓';
+      } catch {
+        label.textContent = 'Хуулж чадсангүй';
+      }
+      setTimeout(() => { label.textContent = 'Хуулах'; }, 1500);
+    });
+  });
+
+  document.querySelectorAll('.cs-done-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const done = toggleDone(Number(btn.dataset.no));
+      btn.classList.toggle('is-success', done);
+      btn.classList.toggle('is-light', !done);
+      btn.innerHTML = `<span class="icon"><i class="fas ${done ? 'fa-check-circle' : 'fa-circle'}"></i></span><span>${done ? 'Туршсан' : 'Туршаагүй'}</span>`;
+    });
+  });
+
+  const searchInput = document.getElementById('csSearchInput');
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
+      document.getElementById('csSearchResult').innerHTML = renderCsSearch(searchInput.value);
+    });
+  }
+
+  const bar = document.getElementById('csDoneBar');
+  if (bar) {
+    bar.value = getDoneList().length;
+    document.getElementById('csDoneCount').textContent = `${getDoneList().length} / ${getAllExamples().length}`;
   }
 }
 

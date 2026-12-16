@@ -20,6 +20,19 @@ export function renderNavbar() {
             <a class="navbar-item" href="#/squad">Шигшээ баг</a>
             <a class="navbar-item" href="#/add-player">Тамирчин нэмэх</a>
             <a class="navbar-item" href="#/rating-calc">Тооцоолуур</a>
+            <div class="navbar-item has-dropdown is-hoverable">
+              <a class="navbar-link" href="#/csharp"><i class="fas fa-code mr-1"></i> C# Лаб 6</a>
+              <div class="navbar-dropdown">
+                <a class="navbar-item" href="#/csharp">Ерөнхий</a>
+                <hr class="navbar-divider">
+                <a class="navbar-item" href="#/csharp-topic?id=delegate">Функц заагч</a>
+                <a class="navbar-item" href="#/csharp-topic?id=exception">Программын алдаа</a>
+                <a class="navbar-item" href="#/csharp-topic?id=indexer">Индекс</a>
+                <a class="navbar-item" href="#/csharp-topic?id=param">Parameter</a>
+                <hr class="navbar-divider">
+                <a class="navbar-item" href="#/csharp-conclusion">Дүгнэлт</a>
+              </div>
+            </div>
             <a class="navbar-item" href="#/about">Төслийн тухай</a>
           </div>
           <div class="navbar-end">
